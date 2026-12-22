@@ -35,7 +35,7 @@ h2{font-size:clamp(32px,4vw,46px);margin:8px 0 30px}
 article,.panel{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white}
 article{box-shadow:0 6px 20px #22245e08}
 .cover{height:160px;display:grid;place-items:center;background:radial-gradient(circle at 75% 120%,#a89bf9,transparent 63%),#e8e3ff;position:relative}
-.cover:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 10% 130%,transparent 0 14px,#ffffff70 15px 16px)}
+.cover:before{pointer-events:none;content:'';position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 10% 130%,transparent 0 14px,#ffffff70 15px 16px)}
 .mint{background:linear-gradient(135deg,#b3e9e6,#d9f6ed)}
 .peach{background:linear-gradient(135deg,#ffedd4,#ffc6b6)}
 .sky{background:linear-gradient(135deg,#c7dcff,#a7c1ff)}
@@ -448,16 +448,36 @@ footer .links a:hover{color:var(--blue)}
 #project-view h3{margin:6px 42px 20px 0}
 #project-view .copy{padding:0}
 #project-view .cover{border-radius:14px;height:190px}
-#project-view .close{position:absolute;right:17px;top:17px;padding:0;width:36px;height:36px;font-size:22px}
+#project-view .close{position:absolute;z-index:5;right:12px;top:12px;padding:0;width:48px;height:48px;display:grid;place-items:center;font-size:26px;touch-action:manipulation;line-height:1}
+#project-view .cover:before,#project-view .cover:after{pointer-events:none}
+#project-view .close:hover{background:var(--blue);color:white}
+#project-view .copy{position:relative;z-index:0}
 #project-view a{display:inline-block;margin-top:15px;color:var(--blue)}
 html:has(#project-view[open]){overflow:hidden}
+.profile-controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#code-switch{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font-size:13px;color:var(--blue);padding:0 2px;min-height:36px;overflow:visible}
+#code-switch:hover{box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+#code-switch span:first-child{font:700 15px monospace}
+#bio-code{position:relative;max-width:430px;margin:14px 0 0;padding:15px 19px;background:linear-gradient(125deg,#201c3e,#15162d);border:1px solid #55478c;border-radius:14px;box-shadow:0 9px 24px #201b451a;color:#f8f7ff;font:15px/1.55 monospace;white-space:pre-wrap}
+#bio-code i{color:#cdadff;font-style:normal}
+#bio-code span{color:#ffae94}
+#bio-code b{font-weight:400;color:#83ebce}
+@media(max-width:740px){#bio-code{font-size:clamp(12px,3.45vw,14px);padding:12px}.profile-controls{gap:10px}}
+@media(max-width:370px){#code-switch{font-size:12px}.profile-controls{gap:6px}.intro small{letter-spacing:1px}}
+@media(prefers-reduced-motion:no-preference){#bio-code:not([hidden]){animation:unfold .26s ease-out}}
 </style></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" hidden type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
 <main><div class="hero"><section>
 <svg class="ring" aria-hidden="true" viewBox="-270 -245 540 490"><defs><linearGradient id="ink"><stop stop-color="#3126bc"/><stop offset="1" stop-color="#9571ff"/></linearGradient></defs><g fill="none" stroke="url(#ink)" stroke-width="1.25" transform="rotate(-26) scale(1 .78)"><ellipse rx="184" ry="85" transform="rotate(0) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(3) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(6) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(9) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(12) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(15) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(18) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(21) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(24) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(27) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(30) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(33) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(36) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(39) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(42) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(45) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(48) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(51) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(54) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(57) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(60) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(63) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(66) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(69) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(72) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(75) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(78) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(81) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(84) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(87) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(90) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(93) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(96) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(99) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(102) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(105) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(108) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(111) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(114) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(117) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(120) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(123) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(126) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(129) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(132) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(135) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(138) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(141) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(144) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(147) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(150) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(153) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(156) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(159) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(162) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(165) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(168) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(171) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(174) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(177) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(180) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(183) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(186) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(189) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(192) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(195) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(198) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(201) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(204) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(207) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(210) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(213) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(216) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(219) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(222) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(225) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(228) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(231) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(234) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(237) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(240) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(243) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(246) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(249) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(252) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(255) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(258) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(261) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(264) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(267) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(270) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(273) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(276) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(279) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(282) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(285) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(288) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(291) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(294) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(297) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(300) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(303) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(306) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(309) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(312) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(315) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(318) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(321) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(324) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(327) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(330) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(333) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(336) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(339) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(342) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(345) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(348) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(351) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(354) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(357) translate(36 0)"/></g></svg>
-<div class="intro"><small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ahmedabad, India</small>
+<div class="intro"><div class="profile-controls"><small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ahmedabad, India</small>
+<button hidden id="code-switch" type="button" aria-controls="bio-code" aria-expanded="false"><span aria-hidden="true">&lt;/&gt;</span> <span>View as code</span></button></div>
 <h1>Dhruv <span class="signature">Bhuva<svg aria-hidden="true" viewBox="0 0 240 28" class="ink"><defs><linearGradient id="brush"><stop stop-color="#5838ea"/><stop offset=".58" stop-color="#a553ef"/><stop offset="1" stop-color="#fa8265"/></linearGradient></defs><path pathLength="1" d="M5 21Q94 -3 226 9Q135 11 68 24" fill="none" stroke="url(#brush)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#8750e3" d="M18 9Q19 26 35 27Q19 28 18 45Q17 28 1 27Q17 26 18 9"/><path fill="#fc895f" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg></span></h1><strong>Python &amp; Odoo Developer</strong>
-<p>I build custom Odoo apps and AI assistants for the work between a sales lead and a delivered order.</p>
+<p id="bio-text">I build custom Odoo apps and AI assistants for the work between a sales lead and a delivered order.</p>
+<pre hidden id="bio-code"><code><span>dhruv</span> = {
+  <i>"role"</i>: <b>"Odoo Developer"</b>,
+  <i>"stack"</i>: [<b>"Python"</b>, <b>"OWL"</b>],
+  <i>"focus"</i>: <b>"ERP &amp; AI"</b>
+}</code></pre>
 <div class="buttons"><a class="btn" href="#projects">View projects<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="btn" href="assets/resume/Dhruv_Bhuva_Resume.pdf?v=650445f" download="Dhruv_CV.pdf">Download CV<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
 </section></div>
 <section id="projects"><small>Portfolio</small><h2>My projects</h2>
@@ -503,7 +523,7 @@ html:has(#project-view[open]){overflow:hidden}
 <b>Tools &amp; platforms</b><p>Git, Linux, macOS and Windows</p><div class="skill-jump" hidden><b style="width:100%">Explore projects by skill</b><button value="Python">Python ↗︎</button><button value="OWL">OWL ↗︎</button><button value="Playwright">Playwright ↗︎</button><button value="OAuth">OAuth ↗︎</button></div></div></div></section></div></main>
 <footer id="contact"><section><div><small>Contact</small><h2>Let’s build something.</h2><a class="mail" href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com</a></div>
 <div class="links"><a href="https://linkedin.com/in/bhuva-dhruv">LinkedIn<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/Dhruv8758">GitHub<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="tel:+918758448717">Call me</a><a href="#top">Top<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></section></footer>
-<dialog id="project-view" aria-labelledby="project-title"><button type="button" class="close" aria-label="Close project">×</button><small>Interactive demo</small><h3 id="project-title"></h3></dialog>
+<dialog id="project-view" aria-labelledby="project-title"><form method="dialog"><button type="submit" class="close" aria-label="Close project">×</button></form><small>Interactive demo</small><h3 id="project-title"></h3></dialog>
 <script>const filters = document.querySelector('#filters');
 filters.hidden = false;
 const finder = document.querySelector('#finder');
@@ -611,7 +631,7 @@ for (const surface of document.querySelectorAll('.hero,.cover,footer')) {
 }
 document.addEventListener('pointerdown', e => {
   const target = e.target.closest('.btn,button');
-  if (!target || !motion.matches) return;
+  if (!target || target.matches('.close,#code-switch') || !motion.matches) return;
   const rect = target.getBoundingClientRect();
   const wave = document.createElement('span');
   const r = Math.hypot(rect.width,rect.height);
@@ -711,7 +731,7 @@ skillJump.addEventListener('click',event=>{
 const wideView=matchMedia('(min-width:960px)');
 const viewer=document.querySelector('#project-view');
 let originCard;
-viewer.querySelector('button').onclick=()=>viewer.close();
+
 viewer.onclick=e=>{
   if(e.target!==viewer)return;
   const box=viewer.getBoundingClientRect();
@@ -732,4 +752,14 @@ document.querySelectorAll('.grid article summary').forEach(summary=>{
     viewer.scrollTop=0;
   });
 });
+const codeSwitch=document.querySelector('#code-switch');
+codeSwitch.hidden=false;
+codeSwitch.onclick=()=>{
+  const code=document.querySelector('#bio-code');
+  const show=code.hidden;
+  code.hidden=!show;
+  document.querySelector('#bio-text').hidden=show;
+  codeSwitch.setAttribute('aria-expanded',String(show));
+  codeSwitch.querySelector('span:last-of-type').textContent=show?'View as text':'View as code';
+};
 </script></body></html>
