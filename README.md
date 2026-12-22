@@ -1,26 +1,12 @@
-# Dhruv Bhuva - Personal Portfolio
+# Dhruv Bhuva · Python & Odoo Developer
 
-A professional developer portfolio for Dhruv Bhuva, a Python & Odoo Developer.
+A static GitHub Pages portfolio. Open index.html locally or run `python3 -m http.server 8000` and visit http://localhost:8000.
 
-## Overview
-This portfolio is built with vanilla HTML, CSS, and JavaScript. It showcases professional experience, technical skills, and real-world ERP solutions.
+## Updating the site
 
-## Features
-- **Responsive Design**: Works perfectly on mobile, tablet, and desktop.
-- **Dark Theme**: Professional, technical dark theme suitable for software engineers.
-- **No Dependencies**: Pure HTML/CSS/JS without external heavy frameworks (except Google Fonts).
-- **GitHub Pages Ready**: Optimized for direct hosting on GitHub Pages.
+- Edit the projects array in script.js. Each entry contains the category, name, summary, details, technologies and optional public repository name under Dhruv8758.
+- Keep project text in the source code. Only add trusted content. Add an SVG path to the paths object for each new category.
+- Update the profile and contact links in index.html. Replace assets/resume/Dhruv_Bhuva_Resume.pdf to refresh the résumé.
+- Check filters, keyboard navigation, the résumé download and narrow screens before pushing to the GitHub Pages branch.
 
-## Local Development
-To run this project locally:
-
-1. Clone the repository.
-2. Open a terminal in the project directory.
-3. Run a local web server, for example with Python:
-   ```bash
-   python3 -m http.server 8000
-   ```
-4. Open your browser and navigate to `http://localhost:8000`.
-
-## Assets
-The resume should be placed in `assets/resume/Dhruv_Bhuva_Resume.pdf`.
+No build tools or external assets are required.
