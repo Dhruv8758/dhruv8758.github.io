@@ -113,30 +113,120 @@ footer a{font-size:15px;overflow-wrap:anywhere}
 .grid article:has(:focus-visible){z-index:2}
 }
 }
+/* Glass navigation and light */
+html{scroll-padding-top:78px}
+body{background:#fbfbff}
+header{position:sticky;top:0;z-index:9;background:#ffffffdb;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 3px 22px #2c236008}
+nav{height:68px}
+nav a:not(.logo){padding:7px 0;border-bottom:2px solid transparent}
+nav [aria-current]{color:var(--blue);border-color:var(--blue)!important}
+.progress{z-index:10}
+.hero{background:radial-gradient(ellipse at 95% 10%,#c9bfff88,transparent 56%),linear-gradient(120deg,#fcfbff,#eaeaff 70%,#ffe7df)}
+.hero:before,.cover:after,footer:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--x,80%) var(--y,40%),#ffffff85,transparent)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#6d5ad53b .8px,transparent .9px);background-size:16px 16px;mask-image:linear-gradient(100deg,transparent 40%,black)}
+.hero section{z-index:1}
+h1{letter-spacing:-.065em}
+h1:after{content:".";color:#6954ea}
+.intro small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 10px 1px 3px;background:#6553dd;box-shadow:0 0 0 4px #6553dd1a}
+.btn,button{position:relative;overflow:hidden}
+.btn:first-child,button[aria-pressed=true]{background:linear-gradient(120deg,#4533c5,#7161e9);box-shadow:0 5px 15px #523ec32b}
+.btn:not(:first-child){background:#ffffffb8}
+#projects h2, #about h2{margin-bottom:24px}
+#projects{position:relative}
+main{background:linear-gradient(145deg,#fafaff 28%,#f1f0ff 68%,#fff4eb)}
+#about{background:linear-gradient(140deg,#eae9ff,#ffece8)}
+.panel{background:#ffffffdb;border-color:white;box-shadow:0 12px 46px #2d155c09}
+.grid article{box-shadow:0 10px 36px #3523740b}
+article .cover{height:208px;overflow:hidden;isolation:isolate}
+.cover:before{background:linear-gradient(#ffffff55 1px,transparent 1px),linear-gradient(90deg,#ffffff55 1px,transparent 1px);background-size:24px 24px;transform:rotate(-10deg) scale(1.5)}
+.cover:after{background:radial-gradient(170px at var(--x,25%) var(--y,65%),#ffffffbc,transparent);z-index:-1}
+.iris{background:linear-gradient(115deg,#dcd8ff,#ac98fe)}
+.mint{background:linear-gradient(115deg,#b2ebe1,#81cfd3)}
+.peach{background:linear-gradient(115deg,#ffe1b8,#ffa790)}
+.sky{background:linear-gradient(115deg,#ccdcff,#89afff)}
+.preview{width:min(82%,320px);font:500 12px/1.5 system-ui;background:#fffffff5;border:1px solid #ffffffbd;box-shadow:0 14px 25px #1b194023,0 3px 6px #1b194014;border-radius:14px;position:relative;padding:14px 17px;transform:rotate(-3deg)}
+.preview>div{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.preview .caption{font-weight:700;border-bottom:1px solid #e9e8f2;padding-bottom:9px;margin-bottom:10px}
+.preview em{background:#e7f8ef;color:#19664b;border-radius:8px;font-size:11px;font-style:normal;padding:2px 7px}
+.score{font-size:26px;color:#5740d3;letter-spacing:-1px}
+.meter{height:6px;border-radius:6px;background:#e7e3fb;margin:5px 0 10px}
+.meter:before{content:"";width:88%;background:#7156dc;height:100%;border-radius:6px}
+.preview .note{background:#f2efff;color:#5332a9;padding:6px 9px;border-radius:7px}
+.mint .preview{transform:rotate(3deg)}
+.file{padding:4px 0}
+.file span:before{content:"";display:inline-block;background:#99d5ca;width:11px;height:13px;vertical-align:-2px;border-radius:2px;margin-right:8px}
+.file b{color:#177364}
+.bars{height:61px;align-items:end!important;margin-bottom:7px}
+.bars i{flex:1;height:var(--h);background:linear-gradient(#f27451,#ffc09b);border-radius:4px 4px 0 0;transform-origin:bottom}
+.sky .preview{background:#171e39;color:#e5edff;font:12px/1.85 monospace;border-color:#ffffff36;transform:rotate(2deg)}
+.sky .caption{border-color:#ffffff22;color:#b8c8ef;font-size:11px}
+.sky .caption span{color:#ffb89e;letter-spacing:2px}
+.sky b{color:#80edcf}
+.archive{background:#ffffffcf;border:1px solid var(--line);border-radius:20px;padding:4px 24px;counter-reset:work}
+.archive:not(:has(details:not([hidden]))){display:none}
+.archive details{counter-increment:work;padding:15px 0}
+.archive summary:before{content:counter(work,decimal-leading-zero);font:12px monospace;color:#7066af}
+.archive summary:after{margin-left:auto}
+.archive details:not(:has(~ details:not([hidden]))){border-bottom:none}
+.archive summary{line-height:1.35}
+.archive details[open]{padding-bottom:22px}
+.stack{margin-top:15px}
+footer{background:linear-gradient(120deg,#141531,#2f235d);position:relative;isolation:isolate}
+footer:before{background:radial-gradient(450px at var(--x,75%) var(--y,30%),#7650db77,transparent);z-index:-1}
+footer h2{letter-spacing:-.06em}
+.links a{border-bottom:1px solid #ffffff57}
+footer .mail{display:inline-block;color:#edeaff}
+#copy{color:white;background:#ffffff1a;border:1px solid #ffffff40;padding:7px 12px;margin:10px 0 0 12px;font-size:13px}
+@media(max-width:740px){
+  nav{height:60px}
+  .hero:after{opacity:.38}
+  .hero:before{opacity:.5}
+  article .cover{height:180px}
+  .preview{padding:11px 13px;width:86%;font-size:11px}
+  .archive{padding:2px 16px}
+  .archive summary{gap:10px;font-size:15px}
+  .links{gap:16px}
+  footer .mail{display:block}
+  #copy{margin-left:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .grid:not(:has(details[open])) article{top:calc(78px + var(--level,0) * 11px)}
+  .preview{transition:transform .45s cubic-bezier(.2,.7,.25,1)}
+  article:is(:hover,:focus-within) .preview{transform:rotate(0) scale(1.04)}
+  article:is(:hover,:focus-within) .bars i{animation:grow .6s ease both}
+  @keyframes grow{from{transform:scaleY(.15)}}
+  .wave{position:absolute;pointer-events:none;border-radius:50%;background:#bbaaff7a;animation:wave .55s ease-out forwards}
+  @keyframes wave{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+  .sunset{position:fixed;inset:0;pointer-events:none;background:linear-gradient(130deg,#fcc9bc,#cfbbff);opacity:var(--warm,0)}
+}
+.sunset{z-index:0}#about{position:relative}.hero{isolation:isolate} #filters button{min-height:40px}
+@media(min-width:741px) and (min-height:660px) and (prefers-reduced-motion:no-preference){.grid:not(:has(details[open])) article{top:78px}.grid:not(:has(details[open])) article:nth-child(n+3){top:90px}}
+.panel .stop h3{border:none;padding:0;margin:6px 0}
+@media(max-width:420px){.intro p{max-width:91%}}
 </style></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main><div class="hero"><section>
 <svg class="ring" aria-hidden="true" viewBox="-270 -245 540 490"><defs><linearGradient id="ink"><stop stop-color="#3126bc"/><stop offset="1" stop-color="#9571ff"/></linearGradient></defs><g fill="none" stroke="url(#ink)" stroke-width="1.25" transform="rotate(-26) scale(1 .78)"><ellipse rx="184" ry="85" transform="rotate(0) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(3) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(6) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(9) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(12) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(15) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(18) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(21) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(24) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(27) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(30) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(33) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(36) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(39) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(42) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(45) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(48) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(51) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(54) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(57) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(60) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(63) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(66) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(69) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(72) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(75) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(78) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(81) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(84) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(87) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(90) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(93) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(96) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(99) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(102) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(105) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(108) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(111) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(114) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(117) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(120) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(123) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(126) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(129) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(132) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(135) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(138) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(141) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(144) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(147) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(150) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(153) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(156) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(159) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(162) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(165) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(168) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(171) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(174) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(177) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(180) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(183) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(186) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(189) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(192) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(195) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(198) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(201) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(204) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(207) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(210) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(213) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(216) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(219) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(222) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(225) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(228) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(231) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(234) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(237) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(240) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(243) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(246) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(249) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(252) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(255) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(258) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(261) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(264) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(267) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(270) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(273) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(276) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(279) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(282) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(285) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(288) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(291) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(294) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(297) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(300) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(303) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(306) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(309) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(312) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(315) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(318) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(321) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(324) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(327) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(330) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(333) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(336) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(339) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(342) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(345) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(348) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(351) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(354) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(357) translate(36 0)"/></g></svg>
 <div class="intro"><small>Ahmedabad, India</small><h1>Dhruv Bhuva</h1><strong>Python &amp; Odoo Developer</strong>
-<p>I build custom Odoo modules, connect business apps and automate repetitive work for sales, inventory and finance teams.</p>
+<p>I build Odoo tools that help teams follow up on leads, track stock and close out orders.</p>
 <div class="buttons"><a class="btn" href="#projects">View projects ↓</a><a class="btn" href="assets/resume/Dhruv_Bhuva_Resume.pdf?v=650445f" download="Dhruv_CV.pdf">Download CV ↓</a></div></div>
 </section></div>
-<section id="projects"><small>Portfolio</small><h2>My projects</h2>
+<section id="projects"><small>Selected work &amp; archive</small><h2>My projects</h2>
 <div hidden id="filters" role="group" aria-label="Filter projects"><button value="All" aria-pressed="true">All 16</button><button value="ERP" aria-pressed="false">ERP</button><button value="AI" aria-pressed="false">AI</button><button value="Integrations" aria-pressed="false">Integrations</button><button value="Automation" aria-pressed="false">Automation</button><button value="Web" aria-pressed="false">Web</button></div>
 <div class="grid"><article data-type="AI">
-<div class="cover iris"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 5l5 15 15 5-15 5-5 15-5-15-15-5 15-5zM41 2v10m-5-5h10"/></svg></div>
+<div class="cover iris"><div class="preview" aria-hidden="true"><div class="caption">✦ CRM Copilot <em>Qualified</em></div><div>Lead score <b class="score">88 / 100</b></div><div class="meter"></div><div class="note">Next step · Send a follow-up email</div></div></div>
 <div class="copy"><small>AI</small><h3>AI Sales Agent &amp; CRM Copilot</h3><p>Score leads and draft follow-ups using live Odoo 19 records.</p>
 <details><summary>Project details</summary><p>Sales teams can ask follow-up questions, parse documents and draft emails or WhatsApp messages. The assistant tracks KPIs and includes an offline fallback.</p><p class="stack">Python · OWL 2 · Gemini · OpenAI</p></details></div></article>
 <article data-type="Integrations">
-<div class="cover mint"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7h16l14 25-8 12H11L3 32zM17 7l15 25m1-25L11 44m-8-12h44"/></svg></div>
+<div class="cover mint"><div class="preview" aria-hidden="true"><div class="caption">Documents / Sales <em>Synced</em></div><div class="file"><span>Quotation.pdf</span><b>✓</b></div><div class="file"><span>Price list.xlsx</span><b>✓</b></div><div class="file"><span>Delivery note.pdf</span><b>✓</b></div></div></div>
 <div class="copy"><small>Integrations</small><h3>Google Drive for Odoo</h3><p>Browse Drive folders and manage files from Odoo Documents.</p>
 <details><summary>Project details</summary><p>OAuth connects a user account. The integration maps folders to their parents, shows thumbnails and handles uploads and deletions across both systems.</p><p class="stack">Python · Google Drive API · OAuth 2.0</p></details></div></article>
 <article data-type="ERP">
-<div class="cover peach"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L25 4l20 11-20 11zM5 25l20 11 20-11M5 35l20 11 20-11"/></svg></div>
+<div class="cover peach"><div class="preview" aria-hidden="true"><div class="caption">Fabric sales <span>Last 12 months</span></div><div class="bars"><i style="--h:32%"></i><i style="--h:57%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:33%"></i><i style="--h:69%"></i><i style="--h:73%"></i><i style="--h:49%"></i><i style="--h:89%"></i><i style="--h:70%"></i><i style="--h:100%"></i><i style="--h:91%"></i></div><div>Jan <span>Jun</span> Dec</div></div></div>
 <div class="copy"><small>ERP</small><h3>Aaradhya Fabric ERP</h3><p>Manage textile sales, field visits and customer balances in one place.</p>
 <details><summary>Project details</summary><p>Sales staff use OWL dashboards and sales sheets to check inventory and review customer balances in the Khata ledger. Access rules separate staff responsibilities.</p><p class="stack">Odoo ORM · OWL · PostgreSQL</p><a href="https://github.com/Dhruv8758/fabric_erp">View repository ↗︎</a></details></div></article>
 <article data-type="AI">
-<div class="cover sky"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="44" height="36" rx="6"/><path d="M12 17l8 8-8 8m14 0h11"/></svg></div>
+<div class="cover sky"><div class="preview" aria-hidden="true"><div class="caption"><span>●●●</span> assistant.py</div><div>$ test sales workflow</div><div><b>✓ Open quotation</b></div><div><b>✓ Confirm sales order</b></div><div><b>✓ Verify delivery</b></div></div></div>
 <div class="copy"><small>AI</small><h3>Terminal AI Assistant</h3><p>Run browser tests and repeat ERP tasks from a macOS terminal.</p>
 <details><summary>Project details</summary><p>Gemini function calls drive Playwright through multi-step workflows. The assistant can reuse a browser session to check ERP screens and collect data across pages.</p><p class="stack">Python · Gemini · Playwright</p></details></div></article>
 </div><div class="archive"><details data-type="ERP"><summary>Supply chain &amp; inventory</summary><p>Track products from purchase receipts through sales and deliveries.</p><p>Shared product records keep purchasing and sales aligned. Partial deliveries leave a backorder, while stock moves trace quantities by location and lot.</p><p class="stack">Python · Inventory · Purchasing</p></details>
@@ -156,7 +246,7 @@ footer a{font-size:15px;overflow-wrap:anywhere}
 <div class="columns"><div class="panel">
 <div class="timeline">
 <div class="stop"><time>June 2025 – Present</time><h3>Odoo Developer</h3><b>Sevencore Techstack Pvt. Ltd.</b><p>Ahmedabad, India</p>
-<p>I work with functional teams to turn business requirements into Odoo modules. I build dashboards, reports and integrations, then help test and deploy them. I also handle migrations and performance issues.</p></div>
+<p>I work with functional teams from the first workflow review through deployment. My work includes custom modules, dashboards, API integrations, database migrations and performance tuning.</p></div>
 <div class="stop"><time>2022 – 2025</time><b>BE in Information Technology</b><p>Gandhinagar Institute of Technology</p></div>
 <div class="stop"><time>2019 – 2022</time><b>Diploma in Information Technology</b><p>Maharaja Sayajirao University of Baroda</p></div></div></div>
 <div class="panel"><h3>Technical skills</h3>
@@ -165,7 +255,7 @@ footer a{font-size:15px;overflow-wrap:anywhere}
 <b>APIs &amp; integrations</b><p>REST, OAuth 2.0, Google Drive, WhatsApp and IndiaMART</p>
 <b>AI &amp; automation</b><p>Gemini, OpenAI APIs and Playwright</p>
 <b>Tools &amp; platforms</b><p>Git, Linux, macOS and Windows</p></div></div></section></div></main>
-<footer id="contact"><section><div><h2>Get in touch</h2><a href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com</a></div>
+<footer id="contact"><section><div><h2>Let’s build something.</h2><a class="mail" href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com</a><button id="copy" aria-live="polite" hidden>Copy email</button></div>
 <div class="links"><a href="https://linkedin.com/in/bhuva-dhruv">LinkedIn ↗︎</a><a href="https://github.com/Dhruv8758">GitHub ↗︎</a><a href="tel:+918758448717">Call me</a><a href="#top">Top ↑</a></div></section></footer>
 <script>const filters = document.querySelector('#filters');
 filters.hidden = false;
@@ -195,6 +285,7 @@ function paintScroll() {
   const track = timeline.getBoundingClientRect();
   const fill = Math.min(1, Math.max(0, (innerHeight * .82 - track.top) / track.height));
   timeline.style.setProperty('--fill', fill);
+  sunset.style.setProperty('--warm', Math.min(.38, .38*y/range));
   bar.style.transform = 'scaleX(' + Math.min(1, y / range) + ')';
 }
 function schedulePaint() {
@@ -221,7 +312,7 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
         {opacity:1, transform:'none'}
       ], {duration:row ? 380 : 580, delay:Math.min(order++,3)*65,
           easing:'cubic-bezier(.2,.75,.25,1)', fill:'backwards'});
-      el.addEventListener('focusin', () => animation.cancel(), {once:true});
+      el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) animation.cancel(); }, {once:true});
     }
   }, {threshold:0.04});
   document.querySelectorAll('article,.archive details,.panel,footer section').forEach(el => observer.observe(el));
@@ -239,4 +330,57 @@ document.querySelectorAll('article summary').forEach(summary => {
     });
   });
 });
+const sections = [...document.querySelectorAll('nav a:not(.logo)')];
+const sunset = document.createElement('div');
+sunset.className = 'sunset';
+document.querySelector('main').prepend(sunset);
+function updateNav(){
+  let current = null;
+  for (const link of sections) {
+    if (document.querySelector(link.hash).getBoundingClientRect().top < 140) current = link;
+  }
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) current = sections.at(-1);
+  for (const link of sections) {
+    if (link === current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll',updateNav,{passive:true});
+updateNav();
+for (const surface of document.querySelectorAll('.hero,.cover,footer')) {
+  surface.addEventListener('pointermove', e => {
+    if (!motion.matches || e.pointerType !== 'mouse') return;
+    const rect = surface.getBoundingClientRect();
+    surface.style.setProperty('--x', e.clientX-rect.left+'px');
+    surface.style.setProperty('--y', e.clientY-rect.top+'px');
+  });
+}
+document.addEventListener('pointerdown', e => {
+  const target = e.target.closest('.btn,button');
+  if (!target || !motion.matches) return;
+  const rect = target.getBoundingClientRect();
+  const wave = document.createElement('span');
+  const r = Math.hypot(rect.width,rect.height);
+  wave.className='wave';
+  wave.style.cssText='width:'+2*r+'px;height:'+2*r+'px;left:'+(e.clientX-rect.left-r)+'px;top:'+(e.clientY-rect.top-r)+'px';
+  target.append(wave);
+  setTimeout(()=>wave.remove(),620);
+});
+const copyButton = document.querySelector('#copy');
+if (navigator.clipboard) {
+  copyButton.hidden=false;
+  copyButton.onclick=async()=>{
+    try {
+      await navigator.clipboard.writeText(document.querySelector('.mail').textContent);
+      copyButton.textContent='Copied!';
+    } catch {
+      const range=document.createRange();
+      range.selectNodeContents(document.querySelector('.mail'));
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      copyButton.textContent='Select Copy';
+    }
+    setTimeout(()=>copyButton.textContent='Copy email',2000);
+  };
+}
 </script></body></html>
