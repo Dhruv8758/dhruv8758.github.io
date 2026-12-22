@@ -82,6 +82,17 @@ footer a{font-size:15px;overflow-wrap:anywhere}
 }
 @media(max-width:370px){nav{gap:11px;font-size:13px}.btn{padding:12px 10px}.logo{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){
+  .progress{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#5042cf,#a678ff);transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:10}
+  .art{transform:translateY(calc(-50% + var(--drift,0px))) rotate(var(--turn,0deg))}
+  summary:after{transition:transform .3s}
+  details[open]>summary:after{transform:rotate(180deg)}
+  @media(hover:hover){
+    .cover svg,.btn{transition:transform .28s ease}
+    article:hover svg{transform:translateY(-4px) rotate(-5deg)}
+    .btn:hover{transform:translateY(-2px)}
+  }
+}
 </style></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main><div class="hero"><section>
@@ -147,4 +158,51 @@ filters.addEventListener('click', event => {
   }
   document.querySelector('.grid').hidden = !document.querySelector('article:not([hidden])');
 });
+
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const art = document.querySelector('.art');
+const bar = document.createElement('div');
+bar.className = 'progress';
+bar.setAttribute('aria-hidden', 'true');
+document.body.append(bar);
+
+let frame = 0;
+function paintScroll() {
+  frame = 0;
+  const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const y = Math.max(0, scrollY);
+  const phase = Math.min(1, y / Math.max(1, art.parentElement.offsetHeight));
+  bar.style.transform = 'scaleX(' + Math.min(1, y / range) + ')';
+  art.style.setProperty('--drift', phase * 84 + 'px');
+  art.style.setProperty('--turn', phase * 42 + 'deg');
+}
+function schedulePaint() {
+  if (motion.matches && !frame) frame = requestAnimationFrame(paintScroll);
+}
+addEventListener('scroll', schedulePaint, {passive:true});
+addEventListener('resize', schedulePaint);
+motion.addEventListener('change', schedulePaint);
+if ('ResizeObserver' in window) new ResizeObserver(schedulePaint).observe(document.body);
+schedulePaint();
+
+// Animate only after entry so content is readable even if scripts are interrupted.
+if (motion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const el = entry.target;
+      observer.unobserve(el);
+      if (!motion.matches || entry.boundingClientRect.top < 0 || el.matches(':focus-within')) continue;
+      const row = el.matches('details');
+      const animation = el.animate([
+        {opacity:0.35, transform:row ? 'translateX(-12px)' : 'translateY(26px)'},
+        {opacity:1, transform:'none'}
+      ], {duration:row ? 380 : 580, delay:Math.min(order++,3)*65,
+          easing:'cubic-bezier(.2,.75,.25,1)', fill:'backwards'});
+      el.addEventListener('focusin', () => animation.cancel(), {once:true});
+    }
+  }, {threshold:0.04});
+  document.querySelectorAll('article,.archive details,.panel,footer section').forEach(el => observer.observe(el));
+}
 </script></body></html>
