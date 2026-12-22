@@ -110,7 +110,6 @@ footer a{font-size:15px;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:no-preference){
 .timeline:after{transform:scaleY(var(--fill,1))}
 @media(min-height:660px){
-.grid:not(:has(details[open])) article{position:sticky;top:calc(14px + var(--level,0) * 12px);box-shadow:0 -5px 24px #25214b14}
 .grid article:has(:focus-visible){z-index:2}
 }
 }
@@ -186,7 +185,6 @@ footer .mail{display:inline-block;color:#edeaff}
   footer .mail{display:block}
 }
 @media(prefers-reduced-motion:no-preference){
-  .grid:not(:has(details[open])) article{top:calc(78px + var(--level,0) * 11px)}
   .preview{transition:transform .45s cubic-bezier(.2,.7,.25,1)}
   article:is(:hover,:focus-within) .preview{transform:rotate(0) scale(1.04)}
   article:is(:hover,:focus-within) .bars i{animation:grow .6s ease both}
@@ -196,7 +194,6 @@ footer .mail{display:inline-block;color:#edeaff}
   .sunset{position:fixed;inset:0;pointer-events:none;background:linear-gradient(130deg,#fcc9bc,#cfbbff);opacity:var(--warm,0)}
 }
 .sunset{z-index:0}#about{position:relative}.hero{isolation:isolate} #filters button{min-height:40px}
-@media(min-width:741px) and (min-height:660px) and (prefers-reduced-motion:no-preference){.grid:not(:has(details[open])) article{top:78px}.grid:not(:has(details[open])) article:nth-child(n+3){top:90px}}
 .panel .stop h3{border:none;padding:0;margin:6px 0}
 @media(max-width:420px){.intro p{max-width:91%}}
 /* Compact project browser */
@@ -546,7 +543,6 @@ bar.setAttribute('aria-hidden', 'true');
 document.body.append(bar);
 
 const timeline = document.querySelector('.timeline');
-document.querySelectorAll('article').forEach((card,i) => card.style.setProperty('--level',i));
 let frame = 0;
 function paintScroll() {
   frame = 0;
@@ -578,7 +574,7 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
       if (!motion.matches || entry.boundingClientRect.top < 0 || el.matches(':focus-within')) continue;
       const row = el.matches('details');
       const animation = el.animate([
-        {opacity:0.35, transform:row ? 'translateX(-12px)' : 'translateY(26px)'},
+        {opacity:0.35, transform:el.matches('article') && innerWidth >= 741 ? 'none' : row ? 'translateX(-12px)' : 'translateY(26px)'},
         {opacity:1, transform:'none'}
       ], {duration:row ? 380 : 580, delay:Math.min(order++,3)*65,
           easing:'cubic-bezier(.2,.75,.25,1)', fill:'backwards'});
@@ -588,18 +584,6 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
   document.querySelectorAll('article,.archive details,.panel,footer section').forEach(el => observer.observe(el));
 }
 
-// Keep the tapped summary in place when unfolding a pinned card.
-document.querySelectorAll('article summary').forEach(summary => {
-  summary.addEventListener('click', () => {
-    const before = summary.getBoundingClientRect().top;
-    requestAnimationFrame(() => {
-      const after = summary.getBoundingClientRect().top;
-      if (Math.abs(after - before) > 1) {
-        window.scrollBy({top:after - before, behavior:'instant'});
-      }
-    });
-  });
-});
 const sections = [...document.querySelectorAll('nav a:not(.logo)')];
 const sunset = document.createElement('div');
 sunset.className = 'sunset';
