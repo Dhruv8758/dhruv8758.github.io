@@ -492,56 +492,59 @@ html:has(#project-view[open]){overflow:hidden}
   }
   .night .light-trail{background:radial-gradient(ellipse at 50% 100%,#8650ff70,transparent 68%)}
 }
-/* Illustrate a sales workflow without changing the height of the desktop intro. */
-.flow{position:absolute;right:0;top:50%;transform:translateY(-50%);width:39%;max-width:420px;display:grid;gap:26px;pointer-events:none}
-.flow-step{position:relative;display:flex;align-items:center;gap:13px;width:76%;padding:14px 16px;border:1px solid #ffffffdc;background:linear-gradient(120deg,#fff,#ffffffbf);border-radius:18px;box-shadow:0 12px 34px #4b2b9c14,0 2px 5px #4639880c;font-size:16px;line-height:1.4}
-.flow-step:nth-child(2){justify-self:center}
-.flow-step:last-child{justify-self:end}
-.flow-step em{display:block;font:600 11px/1.7 system-ui;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.flow-step svg{padding:10px;border-radius:13px;background:#e7e2ff;color:#5643ce;width:46px;height:46px;flex:none}
-.flow-step:nth-child(2) svg{background:#ffe4d6;color:#ad4a27}
-.flow-step:last-child svg{background:#c9f4e8;color:#12695d}
-.flow-step i{margin-left:auto;background:#6153d5;border-radius:50%;width:21px;height:21px;flex:none;display:grid;place-items:center;color:white;font:700 13px system-ui}
-.flow-step:last-child i{background:#14826e}
-.flow-step:not(:last-child):before,.flow-step:not(:last-child):after{content:"";position:absolute;top:100%;left:34%;width:32%;height:26px;background:linear-gradient(90deg,#8667e8,#a078f2);clip-path:polygon(0 0,2% 0,2% 46%,100% 46%,100% 100%,98% 100%,98% 54%,0 54%);opacity:.6}
-.flow-step:not(:last-child):after{clip-path:none;opacity:1;width:7px;height:7px;border-radius:50%;background:#8261ef;box-shadow:0 0 9px #9373ff;translate:-2px 9px;left:50%}
-.night .flow-step{background:linear-gradient(120deg,#302a50,#201e37);border-color:#ffffff24;box-shadow:0 14px 36px #08051235}
+.journey{--accent:#6741dc;--rail:#bab0df;--tile:54px;position:absolute;top:50%;right:0;transform:translateY(-50%);width:40%;max-width:440px;border-radius:24px;padding:24px;background:linear-gradient(135deg,#ffffffed,#faf7ffd6);border:1px solid #fff;box-shadow:0 20px 55px #4336aa1f,inset 0 1px 2px white;isolation:isolate}
+.journey:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse 42% 72% at var(--spot,17%) 48%,#a789ff40,transparent)}
+.journey-top,.journey-result{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.journey-top{font-size:13px;letter-spacing:.07em;font-weight:700;text-transform:uppercase}
+.journey-top span{color:var(--muted);font:12px monospace;letter-spacing:0}
+.route{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin:28px 0 23px}
+.track{position:absolute;top:calc(var(--tile)/2);height:2px;left:16.666%;right:16.666%;background:var(--rail);pointer-events:none}
+.track:before{content:"";position:absolute;inset:0;transform:scaleX(var(--distance,0));transform-origin:left;background:linear-gradient(90deg,#7b51fa,#db769a,#13af95)}
+.track:after{content:"";position:absolute;top:-3px;left:var(--dot,0%);width:8px;height:8px;translate:-50% 0;background:#fff;border-radius:50%;box-shadow:0 0 0 3px #9469fc,0 0 14px #9355ff}
+.journey .stage,.night .journey .stage{display:flex;align-items:center;flex-direction:column;background:none;border:0;padding:0;gap:10px;font-size:15px;color:var(--muted);overflow:visible;box-shadow:none}
+.stage svg{width:var(--tile);height:var(--tile);padding:13px;background:#faf9ff;border:1px solid #dcd5f7;border-radius:16px;color:#6853b7;box-shadow:0 6px 12px #4e329515}
+.stage:nth-of-type(2){--tone:#c04c26;--end:#f29055}
+.stage:last-child{--tone:#05746f;--end:#19bc98}
+.journey .stage[aria-pressed=true]{color:var(--ink)}
+.journey .stage[aria-pressed=true] svg{color:white;border-color:#ffffff60;background:linear-gradient(140deg,var(--tone,#5330cc),var(--end,#ad79ff));box-shadow:0 0 0 5px #967ae32b,0 8px 22px #6741dc33}
+.journey-result{border-top:1px solid var(--line);padding-top:16px}
+.journey output{font-size:15px;font-weight:650;line-height:1.5}
+.journey output span{display:block;min-height:3em;font-size:13px;font-weight:450;color:var(--muted)}
+.journey button.next,.night .journey button.next{padding:10px 15px;background:#6245d4;color:white;border:0;flex:none}
+.night .journey{background:linear-gradient(125deg,#2c274aee,#19192eef);border-color:#ffffff29;box-shadow:0 18px 48px #10082147;--rail:#645c89}
+.night .stage svg{background:#342e55;color:#ddd6ff;border-color:#514873}
+.night .journey .stage[aria-pressed=true]{color:white}
 @media(min-width:741px){
  .hero .intro{position:static;max-width:58%}
  .intro p{max-width:min(45ch,95%)}
- .flow-step{width:clamp(235px,76%,315px)}
 }
-@media(min-width:741px) and (max-width:940px){
- .flow-step{padding:12px;gap:8px;font-size:14px}
- .flow-step svg{width:38px;height:38px;padding:8px}
- .flow-step em{font-size:10px}
+@media(max-width:940px){
+ .journey{padding:16px 10px;--tile:43px}
+ .stage svg{padding:10px;border-radius:13px}
+ .journey output,.journey .stage,.night .journey .stage{font-size:13px}
+ .journey output span,.journey-top,.journey-top span{font-size:11px}
+ .journey button.next,.night .journey button.next{font-size:12px;padding:9px 11px}
 }
 @media(max-width:740px){
- .flow{position:relative;transform:none;top:auto;display:flex;width:100%;max-width:370px;gap:0;justify-content:space-between;margin-top:17px}
- .flow-step,.night .flow-step{display:flex;width:auto;gap:5px;font-size:13px;background:none;box-shadow:none;border:none;padding:0}
- .flow-step em,.flow-step i{display:none}
- .flow-step svg{width:26px;height:26px;border-radius:8px;padding:5px}
- .flow-step:not(:last-child):before{clip-path:none;top:50%;left:calc(100% + 7px);width:clamp(10px,calc(42vw - 118px),39px);height:2px}
- .flow-step:not(:last-child):after{display:none}
- .intro .buttons{margin-top:21px}
+ .journey{position:relative;top:auto;transform:none;width:100%;margin-top:17px;padding:12px 10px 8px;border-radius:18px;--tile:36px}
+ .journey-top{display:none}
+ .stage svg{padding:7px;border-radius:11px}
+ .journey .stage,.night .journey .stage{gap:6px}
+ .route{margin:3px 0 8px}
+ .journey-result{padding:6px 3px 0}
+ .journey output span{display:none}
+ .journey button.next,.night .journey button.next{padding:8px 12px}
+ .intro .buttons{margin-top:17px}
  .intro p{max-width:100%}
-}
-@media(max-width:370px){
- .flow-step,.night .flow-step{font-size:12px;gap:3px}
- .flow-step:not(:last-child):before{width:12px;left:calc(100% + 5px)}
+ .hero section{padding:30px 0 26px}
 }
 @media(prefers-reduced-motion:no-preference){
- .flow-step{animation:flow-in .5s cubic-bezier(.22,.8,.26,1) var(--delay) backwards}
- .flow-step i{animation:confirm .35s ease-out calc(var(--delay) + .32s) backwards}
- @keyframes flow-in{from{opacity:0;transform:translateY(10px)}}
- @keyframes confirm{from{transform:scale(0)}}
- @media(min-width:741px){
-  .flow-step:not(:last-child):after{left:calc(34% + var(--run,0)*31%);top:calc(100% + 9px);translate:0}
-  .flow-step{translate:calc(var(--phase)*var(--offset)) 0}
- }
- @media(max-width:740px){
-  .flow-step:not(:last-child):before{transform-origin:left;transform:scaleX(calc(.52 + .48*var(--run,0)))}
- }
+ .track:before,.track:after{transition:transform .55s ease,left .55s ease}
+ .stage svg{transition:transform .35s ease}
+ .stage[aria-pressed=true] svg{transform:translateY(-3px)}
+ .stage:hover svg{transform:translateY(-4px)}
+ .journey{animation:arrive-flow .55s .3s backwards}
+ @keyframes arrive-flow{from{opacity:0;translate:0 10px}}
 }
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
@@ -549,10 +552,11 @@ html:has(#project-view[open]){overflow:hidden}
 <div class="intro"><small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ahmedabad, India</small>
 <h1>Dhruv <span class="signature">Bhuva<svg aria-hidden="true" viewBox="0 0 240 28" class="ink"><defs><linearGradient id="brush"><stop stop-color="#5838ea"/><stop offset=".58" stop-color="#a553ef"/><stop offset="1" stop-color="#fa8265"/></linearGradient></defs><path pathLength="1" d="M5 21Q94 -3 226 9Q135 11 68 24" fill="none" stroke="url(#brush)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#8750e3" d="M18 9Q19 26 35 27Q19 28 18 45Q17 28 1 27Q17 26 18 9"/><path fill="#fc895f" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg></span></h1><strong><span>Python</span> <span>&amp; Odoo</span> <span>Developer</span></strong>
 <p>I build Odoo apps and AI assistants that connect sales, inventory and delivery.</p>
-<div class="flow" aria-hidden="true"><div class="flow-step" style="--delay:0.2s;--offset:32px"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 9l2 2 4-5"/></svg><div><em>CRM · Qualified</em><b>Lead</b></div><i>✓</i></div>
-<div class="flow-step" style="--delay:0.5s;--offset:0px"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h4"/></svg><div><em>Sales · Confirmed</em><b>Order</b></div><i>✓</i></div>
-<div class="flow-step" style="--delay:0.8s;--offset:-32px"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h13v12H8m7-9h4l3 5v4h-1M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m13 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg><div><em>Stock · Dispatched</em><b>Delivery</b></div><i>✓</i></div>
-</div><div class="buttons"><a class="btn" href="#projects">View projects<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="btn" href="assets/resume/Dhruv_Bhuva_Resume.pdf?v=650445f" download="Dhruv_CV.pdf">Download CV<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+<div hidden class="journey" role="group" aria-label="Sample ERP workflow">
+<div class="journey-top">Sales workflow <span>SAMPLE</span></div>
+<div class="route"><div class="track" aria-hidden="true"></div><button class="stage" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 9l2 2 4-5"/></svg>Lead</button><button class="stage" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h4"/></svg>Order</button><button class="stage" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h13v12H8m7-9h4l3 5v4h-1M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m13 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg>Delivery</button></div>
+<div class="journey-result"><output aria-live="polite">Lead · 40 m of cotton<span>CRM records a fabric request.</span></output><button type="button" class="next">Next →</button></div></div>
+<div class="buttons"><a class="btn" href="#projects">View projects<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="btn" href="assets/resume/Dhruv_Bhuva_Resume.pdf?v=650445f" download="Dhruv_CV.pdf">Download CV<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
 </section></div>
 <section id="projects"><small>Portfolio</small><h2>My projects</h2>
 <div id="finder"><label><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search projects by name or skill" placeholder="Search projects or skills"></label><output aria-live="polite"></output></div>
@@ -650,7 +654,7 @@ function paintScroll() {
   if (phase !== lastPhase) {
     lastPhase = phase;
     hero.style.setProperty('--phase',phase);
-    hero.style.setProperty('--run',Math.min(1,phase*2.5));
+
     hero.style.setProperty('--travel',Math.min(y,height)+'px');
     hero.style.setProperty('--light',Math.sin(Math.PI*phase));
   }
@@ -716,7 +720,7 @@ for (const surface of document.querySelectorAll('.hero,.cover,footer')) {
 }
 document.addEventListener('pointerdown', e => {
   const target = e.target.closest('.btn,button');
-  if (!target || target.matches('.close') || !motion.matches) return;
+  if (!target || target.matches('.close,.stage,.next') || !motion.matches) return;
   const rect = target.getBoundingClientRect();
   const wave = document.createElement('span');
   const r = Math.hypot(rect.width,rect.height);
@@ -837,4 +841,40 @@ document.querySelectorAll('.grid article summary').forEach(summary=>{
     viewer.scrollTop=0;
   });
 });
+// A local, illustrative textile order. Manual selection ends the short autoplay.
+const journey=document.querySelector('.journey');
+journey.hidden=false;
+const stages=[...journey.querySelectorAll('.stage')];
+const nextStage=journey.querySelector('.next');
+const messages=[
+ ['Lead · 40 m of cotton','CRM records a fabric request.'],
+ ['Order · ₹6,000','40 metres at ₹150 per metre.'],
+ ['Delivered · 40 m','Inventory updated after dispatch.']
+];
+let current=0;
+let timer;
+function showStage(n){
+  current=n;
+  stages.forEach((button,i)=>button.setAttribute('aria-pressed',i===n));
+  journey.style.setProperty('--distance',n/2);
+  journey.style.setProperty('--dot',n*50+'%');
+  journey.style.setProperty('--spot',((n+.5)/3)*100+'%');
+  const output=journey.querySelector('output');
+  const note=document.createElement('span');
+  note.textContent=messages[n][1];
+  output.replaceChildren(messages[n][0],note);
+  nextStage.textContent=['Next →','Next →','Replay ↻'][n];
+}
+function stopTour(){clearTimeout(timer)}
+function advance(){
+  if (!motion.matches || current===2 || document.hidden) return;
+  showStage(current+1);
+  if(current<2)timer=setTimeout(advance,1600);
+}
+journey.addEventListener('pointerdown',stopTour);
+journey.addEventListener('focusin',stopTour);
+motion.addEventListener('change',stopTour);
+stages.forEach((button,i)=>button.onclick=()=>{stopTour();showStage(i)});
+nextStage.onclick=()=>{stopTour();showStage((current+1)%3);if(current===0 && motion.matches)timer=setTimeout(advance,1600)};
+if(motion.matches)timer=setTimeout(advance,2050);
 </script></body></html>
