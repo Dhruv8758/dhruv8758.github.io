@@ -1,49 +1,150 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dhruv Bhuva | Python & Odoo Developer</title>
-<meta name="description" content="Explore Dhruv Bhuva’s Odoo modules, Python integrations and ERP projects across manufacturing, finance, sales and inventory.">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><script defer src="script.js"></script></head>
-<body id="top">
-<header><nav><a class="brand" href="#top">DB<span>.</span></a>
-<a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact ↗︎</a></nav></header>
-<main>
-<div class="dark"><section class="hero"><div>
-<small><i></i> Ahmedabad, India</small>
-<h1>Dhruv Bhuva<span>.</span></h1>
-<strong>Python &amp; Odoo Developer</strong>
-<p>I build ERP tools that connect the people taking orders, moving stock and managing accounts.</p>
-<div class="actions"><a class="btn" href="#projects">Explore projects ↓</a><a class="btn outline" href="assets/resume/Dhruv_Bhuva_Resume.pdf" download>Résumé ⇩</a></div></div>
-<svg viewBox="0 0 500 440" aria-label="Illustration of an Odoo application built on Python and PostgreSQL" role="img">
-<defs>
-<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#547263"/></pattern>
-<radialGradient id="halo"><stop stop-color="#84cf58" stop-opacity=".31"/><stop offset="1" stop-color="#153129" stop-opacity="0"/></radialGradient>
-<linearGradient id="lime" x2="1" y2="1"><stop stop-color="#edffb3"/><stop offset="1" stop-color="#aff639"/></linearGradient>
-<g id="plate" stroke-linejoin="round">
-<path d="M90 0v18q0 6 9 11l139 72q12 6 24 0l139-72q9-5 9-11V0" fill="#233e34"/>
-<path d="M99 -10 238 -82q12-6 24 0l139 72q18 10 0 20L262 82q-12 6-24 0L99 10q-18-10 0-20Z"/>
-<path d="M250 85v18M276 81l25-13m7-4 6-3" stroke-width="2"/></g>
-</defs>
-<circle cx="250" cy="220" r="215" fill="url(#dots)"/><circle cx="250" cy="220" r="220" fill="url(#halo)"/>
-<g fill="none" stroke="#8ca995" stroke-dasharray="4 6"><path d="M90 118V310M410 118V310M250 208v209"/><ellipse cx="250" cy="220" rx="232" ry="112" transform="rotate(-32 250 220)"/></g>
-<use href="#plate" y="300" fill="#11281f" stroke="#8eaf9e"/>
-<use href="#plate" y="212" fill="#315b47" stroke="#b8ea9f"/>
-<g class="float"><use href="#plate" y="118" fill="url(#lime)" stroke="#dbff8a"/>
-<text transform="matrix(1 .52 -1 .52 250 129)" text-anchor="middle" font-family="Arial,sans-serif" font-size="64" font-weight="bold" letter-spacing="-6" fill="#13281f">&lt;/&gt;</text></g>
-<g stroke="#ccff68" fill="none"><path d="M350 60l32-33h82M145 237l-32 28H17M358 335l36 36h91"/></g>
-<g fill="#d2ff78"><circle cx="350" cy="60" r="4"/><circle cx="145" cy="237" r="4"/><circle cx="358" cy="335" r="4"/></g>
-<g font-family="monospace" fill="#efffe2" font-size="14"><text x="394" y="19">Odoo</text><text x="22" y="255">Python</text><text x="398" y="361">PostgreSQL</text></g></svg>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruv Bhuva | Python &amp; Odoo Developer</title>
+<meta name="description" content="Explore Dhruv Bhuva’s Odoo modules, AI assistants, Python integrations and business automation projects.">
+<link rel="icon" href="favicon.svg?v=2">
+<style>*{box-sizing:border-box}
+:root{--ink:#151933;--muted:#535b74;--blue:#5042cf;--line:#dfe2ef}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--blue)}
+nav,section{width:min(1100px,89%);margin:auto}
+nav,.links,.buttons,.heading,footer section{display:flex;align-items:center;gap:24px}
+nav{height:76px;font-size:15px;font-weight:600}
+.logo{font-size:23px;letter-spacing:-1px;margin-right:auto;color:var(--blue)}
+.logo:before{content:'{ ';color:#9186ec}.logo:after{content:' }';color:#9186ec}
+header{border-bottom:1px solid var(--line)}
+.hero{overflow:hidden;position:relative;background:linear-gradient(113deg,#fafbff,#edeaff)}
+.hero section{padding:100px 0;position:relative}
+.art{position:absolute;width:58%;right:-10%;top:50%;transform:translateY(-50%);pointer-events:none}
+.intro{position:relative;max-width:56%}
+small,.tag{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.045em}
+h1{font-size:clamp(44px,6.6vw,84px);margin:12px 0 6px}
+strong{font-size:clamp(21px,2.35vw,31px);font-weight:600;color:var(--blue);letter-spacing:-.035em}
+p{color:var(--muted);margin-top:12px}
+.intro p{max-width:470px;font-size:18px}
+.buttons{margin-top:30px;gap:12px;flex-wrap:wrap}
+.btn,button{font:600 15px system-ui;color:var(--ink);background:white;border:1px solid #c9cce1;border-radius:10px;cursor:pointer;padding:14px 21px}
+.btn:first-child,button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+.btn:hover,button:hover{box-shadow:0 4px 14px #38329425}
+section{padding:76px 0}
+h2{font-size:clamp(32px,4vw,46px);margin:8px 0 30px}
+.grid,.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+article,.panel{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:white}
+article{box-shadow:0 6px 20px #22245e08}
+.cover{height:160px;display:grid;place-items:center;background:radial-gradient(circle at 75% 120%,#a89bf9,transparent 63%),#e8e3ff;position:relative}
+.cover:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 10% 130%,transparent 0 14px,#ffffff70 15px 16px)}
+.mint{background:linear-gradient(135deg,#b3e9e6,#d9f6ed)}
+.peach{background:linear-gradient(135deg,#ffedd4,#ffc6b6)}
+.sky{background:linear-gradient(135deg,#c7dcff,#a7c1ff)}
+.cover svg{width:84px;padding:16px;border-radius:23px;background:white;box-shadow:0 12px 24px #34337024;position:relative}
+.copy,.panel{padding:28px}
+h3{font-size:24px;margin-top:8px}
+.copy p{min-height:3.2em}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--blue);font-size:22px;font-weight:400}
+details[open]>summary:after{content:'−'}
+.copy summary{color:var(--blue);font-size:15px;margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+details a{color:var(--blue);font-weight:600;display:inline-block;margin-top:12px}
+.stack{font-size:14px;font-weight:600;color:#423896}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+button{font-size:14px;padding:9px 15px;border-radius:30px}
+.archive{margin-top:26px}
+.archive details{border-bottom:1px solid var(--line);padding:17px 4px}
+.archive p{max-width:780px}
+[hidden]{display:none!important}
+#about{background:#f6f7fc}
+.panel{height:100%}
+.panel h3{margin:0 0 14px}
+.panel h3:not(:first-child){margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.panel b{display:block;margin-top:15px}
+.panel p{margin-top:5px}
+footer{background:#181937;color:white}
+footer section{justify-content:space-between;flex-wrap:wrap}
+footer h2{margin:0 0 12px}
+footer a:hover{color:#ccc5ff}
+.links{flex-wrap:wrap}
+@media(max-width:920px){.copy p{min-height:4.8em}.intro{max-width:62%}.art{width:51%}}
+@media(max-width:740px){
+nav{height:64px;gap:16px;font-size:14px}.logo{font-size:19px}
+.hero section{padding:48px 0 52px}.intro{max-width:none}.intro p{font-size:16px;max-width:94%}
+.art{width:330px;right:-244px;top:26%;opacity:.28}
+h1{font-size:clamp(38px,12vw,64px)}section{padding:48px 0}h2{margin-bottom:22px}
+.grid,.columns{grid-template-columns:1fr;gap:20px}
+.copy,.panel{padding:21px}.copy p{min-height:0}.cover{height:125px}.cover svg{width:70px}
+h3{font-size:22px}.btn{padding:13px 16px;font-size:14px}.buttons{margin-top:24px}
+#filters{display:grid;grid-template-columns:repeat(3,1fr)}button{font-size:13px;padding:9px 2px}.links{gap:18px}
+footer a{font-size:15px;overflow-wrap:anywhere}
+}
+@media(max-width:370px){nav{gap:11px;font-size:13px}.btn{padding:12px 10px}.logo{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head>
+<body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main><div class="hero"><section>
+<svg class="art" aria-hidden="true" viewBox="-270 -245 540 490"><defs><linearGradient id="ink"><stop stop-color="#3126bc"/><stop offset="1" stop-color="#9571ff"/></linearGradient></defs><g fill="none" stroke="url(#ink)" stroke-width="1.25" transform="rotate(-26) scale(1 .78)"><ellipse rx="184" ry="85" transform="rotate(0) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(3) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(6) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(9) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(12) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(15) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(18) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(21) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(24) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(27) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(30) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(33) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(36) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(39) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(42) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(45) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(48) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(51) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(54) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(57) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(60) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(63) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(66) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(69) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(72) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(75) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(78) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(81) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(84) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(87) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(90) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(93) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(96) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(99) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(102) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(105) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(108) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(111) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(114) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(117) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(120) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(123) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(126) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(129) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(132) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(135) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(138) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(141) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(144) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(147) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(150) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(153) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(156) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(159) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(162) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(165) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(168) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(171) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(174) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(177) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(180) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(183) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(186) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(189) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(192) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(195) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(198) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(201) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(204) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(207) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(210) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(213) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(216) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(219) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(222) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(225) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(228) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(231) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(234) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(237) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(240) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(243) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(246) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(249) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(252) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(255) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(258) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(261) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(264) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(267) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(270) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(273) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(276) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(279) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(282) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(285) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(288) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(291) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(294) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(297) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(300) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(303) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(306) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(309) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(312) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(315) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(318) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(321) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(324) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(327) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(330) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(333) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(336) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(339) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(342) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(345) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(348) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(351) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(354) translate(36 0)"/><ellipse rx="184" ry="85" transform="rotate(357) translate(36 0)"/></g></svg>
+<div class="intro"><small>Ahmedabad, India</small><h1>Dhruv Bhuva</h1><strong>Python &amp; Odoo Developer</strong>
+<p>I build custom Odoo modules, connect business apps and automate repetitive work for sales, inventory and finance teams.</p>
+<div class="buttons"><a class="btn" href="#projects">View projects ↓</a><a class="btn" href="assets/resume/Dhruv_Bhuva_Resume.pdf?v=650445f" download="Dhruv_CV.pdf">Download CV ↓</a></div></div>
 </section></div>
-<section id="projects"><small>01 / Portfolio</small><h2>Project library</h2>
-<div id="filters" aria-label="Project filters"></div><div id="cards"></div>
-<noscript>Enable JavaScript to browse the project library or download the résumé above.</noscript></section>
-<section id="about"><small>02 / About me</small><h2>Experience & skills</h2>
-<div class="bio"><div><h3>Odoo Developer</h3>Sevencore Techstack Pvt. Ltd. · June 2025 – Present
-<p>I work with functional teams to map business processes, write custom modules and test them through deployment. I also handle database migrations and troubleshoot integrations.</p>
-<h3>Education</h3>BE in Information Technology · 2025<p>Gandhinagar Institute of Technology<br>Diploma in IT · Maharaja Sayajirao University of Baroda, 2022</p></div>
-<div><h3>Development</h3><p>Python, PostgreSQL, MySQL, JavaScript, XML, HTML and CSS</p><h3>Odoo</h3><p>ORM, OWL, QWeb reports, Studio, access rules and upgrades</p><h3>Integrations & testing</h3><p>REST APIs, OAuth, WhatsApp, IndiaMART, Git, Linux and Playwright</p></div></div></section>
-</main><footer class="dark"><section id="contact"><small>03 / Contact</small><h2>Let’s work together<span>.</span></h2>
-<a href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com ↗︎</a>
-<div class="actions"><a href="https://linkedin.com/in/bhuva-dhruv">LinkedIn ↗︎</a><a href="https://github.com/Dhruv8758">GitHub ↗︎</a><a href="tel:+918758448717">Call me ↗︎</a><a href="#top">Top ↑</a></div></section></footer>
-<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close">×</button></form><small></small><h2 id="title"></h2><p></p><div></div><a>View on GitHub ↗︎</a></dialog>
-</body></html>
+<section id="projects"><small>Portfolio</small><h2>My projects</h2>
+<div hidden id="filters" role="group" aria-label="Filter projects"><button value="All" aria-pressed="true">All 16</button><button value="ERP" aria-pressed="false">ERP</button><button value="AI" aria-pressed="false">AI</button><button value="Integrations" aria-pressed="false">Integrations</button><button value="Automation" aria-pressed="false">Automation</button><button value="Web" aria-pressed="false">Web</button></div>
+<div class="grid"><article data-type="AI">
+<div class="cover iris"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 5l5 15 15 5-15 5-5 15-5-15-15-5 15-5zM41 2v10m-5-5h10"/></svg></div>
+<div class="copy"><small>AI</small><h3>AI Sales Agent &amp; CRM Copilot</h3><p>Score leads and draft follow-ups using live Odoo 19 records.</p>
+<details><summary>Project details</summary><p>Sales teams can ask follow-up questions, parse documents and draft emails or WhatsApp messages. The assistant tracks KPIs and includes an offline fallback.</p><p class="stack">Python · OWL 2 · Gemini · OpenAI</p></details></div></article>
+<article data-type="Integrations">
+<div class="cover mint"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7h16l14 25-8 12H11L3 32zM17 7l15 25m1-25L11 44m-8-12h44"/></svg></div>
+<div class="copy"><small>Integrations</small><h3>Google Drive for Odoo</h3><p>Browse Drive folders and manage files from Odoo Documents.</p>
+<details><summary>Project details</summary><p>OAuth connects a user account. The integration maps folders to their parents, shows thumbnails and handles uploads and deletions across both systems.</p><p class="stack">Python · Google Drive API · OAuth 2.0</p></details></div></article>
+<article data-type="ERP">
+<div class="cover peach"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15L25 4l20 11-20 11zM5 25l20 11 20-11M5 35l20 11 20-11"/></svg></div>
+<div class="copy"><small>ERP</small><h3>Aaradhya Fabric ERP</h3><p>Manage textile sales, field visits and customer balances in one place.</p>
+<details><summary>Project details</summary><p>Sales staff use OWL dashboards and sales sheets to check inventory and review customer balances in the Khata ledger. Access rules separate staff responsibilities.</p><p class="stack">Odoo ORM · OWL · PostgreSQL</p><a href="https://github.com/Dhruv8758/fabric_erp">View repository ↗︎</a></details></div></article>
+<article data-type="AI">
+<div class="cover sky"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#272950" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="44" height="36" rx="6"/><path d="M12 17l8 8-8 8m14 0h11"/></svg></div>
+<div class="copy"><small>AI</small><h3>Terminal AI Assistant</h3><p>Run browser tests and repeat ERP tasks from a macOS terminal.</p>
+<details><summary>Project details</summary><p>Gemini function calls drive Playwright through multi-step workflows. The assistant can reuse a browser session to check ERP screens and collect data across pages.</p><p class="stack">Python · Gemini · Playwright</p></details></div></article>
+</div><div class="archive"><details data-type="ERP"><summary>Supply chain &amp; inventory</summary><p>Track products from purchase receipts through sales and deliveries.</p><p>Shared product records keep purchasing and sales aligned. Partial deliveries leave a backorder, while stock moves trace quantities by location and lot.</p><p class="stack">Python · Inventory · Purchasing</p></details>
+<details data-type="ERP"><summary>HR &amp; payroll</summary><p>Manage employee records, leave requests and payroll approvals.</p><p>HR teams can apply attendance policies and review requests alongside employee records and reports.</p><p class="stack">Odoo HR · Python · QWeb</p></details>
+<details data-type="Automation"><summary>Attendance &amp; breaks</summary><p>Calculate working hours and route missed punches for review.</p><p>Break intervals are deducted from worked time. Employees can submit a correction, managers can approve or reject it, and scheduled jobs close forgotten checkouts.</p><p class="stack">Python · OWL · Scheduled actions</p></details>
+<details data-type="ERP"><summary>Cash flow management</summary><p>Review income and expenses by business partner.</p><p>Statement imports feed a transaction history so users can trace individual entries behind partner totals and cash flow reports.</p><p class="stack">Python · Odoo · Reporting</p></details>
+<details data-type="ERP"><summary>Garage management</summary><p>Follow a vehicle from service booking to final invoice.</p><p>Job cards tie repair tasks and spare parts to the vehicle. Customers can review requests in the portal, and staff can look up past service records.</p><p class="stack">Odoo · Portal · Invoicing</p></details>
+<details data-type="Automation"><summary>Project SOPs</summary><p>Turn standard operating procedures into repeatable project tasks.</p><p>A template creates stages and tasks. An update wizard adds missing steps without duplicating tasks already assigned to the team.</p><p class="stack">Python · Odoo Project · XML</p></details>
+<details data-type="ERP"><summary>Tender management</summary><p>Track bids, deposits and refunds through the tender lifecycle.</p><p>The workflow records tender fees, guarantees and bid amounts. Award and refund actions connect the tender to the corresponding purchase or sales order.</p><p class="stack">Odoo · Purchase · Sales</p></details>
+<details data-type="Automation"><summary>Event registration</summary><p>Issue registration numbers and send confirmation emails.</p><p>A yearly sequence gives each booking a reference. Staff can confirm or cancel entries and use templates for attendee communication.</p><p class="stack">Python · Email templates · XML</p></details>
+<details data-type="ERP"><summary>Courier pricing</summary><p>Calculate delivery charges from shipment details.</p><p>Pricing rules take distance, package weight and dimensions into account so staff can quote a delivery consistently.</p><p class="stack">Python · Odoo</p></details>
+<details data-type="Integrations"><summary>QuickBooks connector</summary><p>Integration in development for connecting Odoo to QuickBooks.</p><p>The design covers authorization, the redirect back to Odoo and token renewal. Accounting data synchronization is a planned step.</p><p class="stack">OAuth 2.0 · Python · REST</p></details>
+<details data-type="Automation"><summary>Telegram welcome bot</summary><p>Welcome new members when they join a Telegram group.</p><p>A Python bot handles member arrivals. The repository includes separate startup and test scripts.</p><p class="stack">Python · Telegram</p><a href="https://github.com/Dhruv8758/telegram-welcome-bot">View repository ↗︎</a></details>
+<details data-type="Web"><summary>Scrape Genie</summary><p>A second-hand marketplace for buyers and sellers.</p><p>The project explores how people can list used goods for resale and find affordable items to reuse.</p><p class="stack">React · TypeScript · Vite</p><a href="https://github.com/Dhruv8758/thrift-harmony-trade">View repository ↗︎</a></details>
+</div></section>
+<div id="about"><section><small>About me</small><h2>Experience &amp; skills</h2>
+<div class="columns"><div class="panel">
+<h3>Odoo Developer</h3><b>Sevencore Techstack Pvt. Ltd.</b>
+<p>June 2025 – Present · Ahmedabad</p>
+<p>I work with functional teams to turn business requirements into Odoo modules. I build dashboards, reports and integrations, then help test and deploy them. I also handle migrations and performance issues.</p>
+<h3>Education</h3><b>BE in Information Technology</b><p>Gandhinagar Institute of Technology<br>2022 – 2025</p>
+<b>Diploma in Information Technology</b><p>Maharaja Sayajirao University of Baroda<br>2019 – 2022</p></div>
+<div class="panel"><h3>Technical skills</h3>
+<b>Languages &amp; databases</b><p>Python, JavaScript, PostgreSQL and MySQL</p>
+<b>Odoo development</b><p>ORM, OWL 2, XML, QWeb, Studio, scheduled actions and access rules</p>
+<b>APIs &amp; integrations</b><p>REST, OAuth 2.0, Google Drive, WhatsApp and IndiaMART</p>
+<b>AI &amp; automation</b><p>Gemini, OpenAI APIs and Playwright</p>
+<b>Tools &amp; platforms</b><p>Git, Linux, macOS and Windows</p></div></div></section></div></main>
+<footer id="contact"><section><div><h2>Get in touch</h2><a href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com</a></div>
+<div class="links"><a href="https://linkedin.com/in/bhuva-dhruv">LinkedIn ↗︎</a><a href="https://github.com/Dhruv8758">GitHub ↗︎</a><a href="tel:+918758448717">Call me</a><a href="#top">Top ↑</a></div></section></footer>
+<script>const filters = document.querySelector('#filters');
+filters.hidden = false;
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  for (const item of filters.children) item.setAttribute('aria-pressed', item === button);
+  for (const project of document.querySelectorAll('[data-type]')) {
+    project.hidden = button.value !== 'All' && project.dataset.type !== button.value;
+  }
+  document.querySelector('.grid').hidden = !document.querySelector('article:not([hidden])');
+});
+</script></body></html>
