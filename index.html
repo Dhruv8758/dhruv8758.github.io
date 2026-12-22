@@ -368,6 +368,92 @@ footer .links a:hover{color:var(--blue)}
   footer .links a{font-size:15px}
   footer .links a+a:before{content:"";width:4px;height:4px;background:currentColor;opacity:.36;border-radius:50%;position:absolute;margin-left:-16px}
 }
+.kind{display:none}
+@media(min-width:741px){
+  main{background:#f7f8fd}
+  .sunset{display:none}
+  #projects{padding:46px 0 50px}
+  #projects h2,#about h2{font-size:clamp(34px,3.2vw,44px);margin:4px 0 22px}
+  #projects #finder{margin:0 0 16px;width:clamp(295px,32vw,365px)}
+  #filters{margin:0 0 22px;gap:8px}
+  #filters button{padding:8px 17px;font-weight:550}
+  .grid{gap:16px;align-items:start}
+  .grid:not(:has(details[open])) article,.grid article{position:relative;top:auto;box-shadow:0 4px 16px #29236306}
+  .grid article summary{align-items:center;padding:15px;gap:14px}
+  .grid .symbol{width:76px;height:98px;border-radius:13px;position:relative;isolation:isolate;overflow:hidden}
+  .symbol:before{content:"";position:absolute;inset:-30%;background:repeating-radial-gradient(ellipse at 20% 110%,transparent 0 8px,#ffffff70 9px 10px);z-index:-1}
+  .grid .symbol svg{background:#fffffff2;padding:10px;width:46px;height:46px;box-sizing:border-box;box-shadow:0 6px 16px #15152618;border-radius:13px;transform:rotate(-6deg)}
+  .grid .text{gap:6px}
+  .text b{font-size:clamp(17px,1.55vw,21px);letter-spacing:-.035em}
+  .text>span{font-size:14px;line-height:1.5}
+  .grid article summary:after{font-size:20px}
+  .archive,.night .archive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 28px;background:none;border:none;padding:0;margin:24px 0 0}
+  .archive:before{content:'More projects';grid-column:1/-1;font-size:19px;font-weight:650;letter-spacing:-.035em;margin-bottom:6px}
+  #projects .archive details{padding:0;border:0;border-top:1px solid var(--line)}
+  .archive details[open]{background:#ffffff96;border-radius:10px}
+  .night .archive details[open]{background:#26243c}
+  .archive details[open] p,.archive details[open] a{margin:0 15px 14px;font-size:15px}
+  .archive summary{padding:11px 5px;gap:12px;min-height:54px;font-size:15px;letter-spacing:-.015em}
+  .archive summary:before{display:none}
+  .archive summary:after{margin-left:0;font-size:18px}
+  .archive .kind{display:inline-block;margin-left:auto;flex:none;font-size:11px;letter-spacing:0;font-weight:550;background:#ece9ff;color:#5041ac;border-radius:7px;padding:4px 9px}
+  [data-type=Automation] .kind{background:#e0edff;color:#264e9b}
+  [data-type=Integrations] .kind{background:#d7f2ed;color:#106252}
+  [data-type=Web] .kind{background:#ffebdc;color:#984214}
+  .night .kind{background:#373353;color:#e0dbff}
+  #about{background:linear-gradient(155deg,#eeedfc,#f5f2fd 60%,#eeeaff);border-top:1px solid var(--line)}
+  #about section{padding:48px 0 38px}
+  .columns{align-items:stretch;gap:20px}
+  .columns .panel{padding:clamp(20px,2.3vw,32px);border-radius:18px;border-color:var(--line);height:auto}
+  .columns .panel:first-child:before{content:'Career & education';display:block;font-size:23px;line-height:1.15;font-weight:700;letter-spacing:-.04em;margin-bottom:22px}
+  .timeline{padding-left:25px}
+  .timeline .stop h3{font-size:21px}
+  .timeline .stop p,.columns .panel:last-child>p{font-size:15px;line-height:1.55}
+  .timeline .stop{padding-bottom:20px}
+  .timeline .stop:last-child{padding-bottom:0}
+  .columns .panel:last-child>h3{font-size:23px;margin-bottom:16px}
+  .columns .panel:last-child>b{display:block;font-size:15px;margin:12px 0 0}
+  .columns .panel:last-child>p{margin:2px 0 0}
+  .skill-jump{padding-top:15px;margin-top:18px;border-top:1px solid var(--line)}
+  .skill-jump b{margin:0 0 4px;font-size:14px}
+}
+@media(min-width:960px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+  .grid article summary{display:block;padding:0 16px 16px;min-height:252px}
+  .grid .symbol{width:calc(100% + 32px);margin:0 -16px 16px;height:94px;border-radius:0}
+  .grid .symbol svg{width:54px;height:54px;padding:12px}
+  .grid .text b{font-size:18px}
+  .grid .text>span{font-size:14px}
+  .grid article summary:after{position:absolute;top:12px;right:12px;color:#231e43;background:#ffffffbc;width:26px;height:26px}
+}
+@media(min-width:960px){
+ .grid{align-items:start;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .grid article summary{min-height:264px}
+ .grid article:has(details[open]){grid-column:span 2}
+ .grid article:has(details[open]) summary{min-height:0}
+ .grid article:has(details[open]) .symbol{display:none}
+ .grid article:has(details[open]) .text{padding:18px 26px 0 0}
+ .grid article:has(details[open]) summary:after{background:#eeeaff}
+}
+@media(min-width:960px){
+  .grid .text b{min-height:2.48em;text-wrap:balance}
+  .grid article summary{min-height:276px}
+  .night .grid article summary:after{background:#ffffffd9;color:#302254}
+}
+@media(min-width:741px){
+  .skill-jump button{padding:9px;font-size:13px}
+  .skill-jump{gap:6px}
+  .archive summary{font-weight:550}
+}
+#project-view{border:1px solid var(--line);border-radius:22px;color:var(--ink);background:white;width:min(530px,92vw);padding:24px;max-height:86dvh;overscroll-behavior:contain}
+#project-view::backdrop{background:#11122b88;backdrop-filter:blur(5px)}
+.night #project-view{background:#201f34}
+#project-view h3{margin:6px 42px 20px 0}
+#project-view .copy{padding:0}
+#project-view .cover{border-radius:14px;height:190px}
+#project-view .close{position:absolute;right:17px;top:17px;padding:0;width:36px;height:36px;font-size:22px}
+#project-view a{display:inline-block;margin-top:15px;color:var(--blue)}
+html:has(#project-view[open]){overflow:hidden}
 </style></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" hidden type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
 <main><div class="hero"><section>
@@ -392,18 +478,18 @@ footer .links a:hover{color:var(--blue)}
 <article data-type="AI">
 <details><summary><span class="symbol sky"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></span><span class="text"><small>AI</small><b>Terminal AI Assistant</b><span>Run browser tests and repeat ERP tasks from a macOS terminal.</span></span></summary>
 <div class="copy"><div class="cover sky"><div class="preview" aria-hidden="true"><div class="caption"><span>●●●</span> assistant.py</div><div>$ test sales workflow</div><div><b>✓ Open quotation</b></div><div><b>✓ Confirm sales order</b></div><div><b>✓ Verify delivery</b></div></div></div><p>Gemini function calls drive Playwright through multi-step workflows. The assistant can reuse a browser session to check ERP screens and collect data across pages.</p><p class="stack">Python · Gemini · Playwright</p></div></details></article>
-</div><div class="archive"><details data-type="ERP"><summary>Supply chain &amp; inventory</summary><p>Track products from purchase receipts through sales and deliveries.</p><p>Shared product records keep purchasing and sales aligned. Partial deliveries leave a backorder, while stock moves trace quantities by location and lot.</p><p class="stack">Python · Inventory · Purchasing</p></details>
-<details data-type="ERP"><summary>HR &amp; payroll</summary><p>Manage employee records, leave requests and payroll approvals.</p><p>HR teams can apply attendance policies and review requests alongside employee records and reports.</p><p class="stack">Odoo HR · Python · QWeb</p></details>
-<details data-type="Automation"><summary>Attendance &amp; breaks</summary><p>Calculate working hours and route missed punches for review.</p><p>Break intervals are deducted from worked time. Employees can submit a correction, managers can approve or reject it, and scheduled jobs close forgotten checkouts.</p><p class="stack">Python · OWL · Scheduled actions</p></details>
-<details data-type="ERP"><summary>Cash flow management</summary><p>Review income and expenses by business partner.</p><p>Statement imports feed a transaction history so users can trace individual entries behind partner totals and cash flow reports.</p><p class="stack">Python · Odoo · Reporting</p></details>
-<details data-type="ERP"><summary>Garage management</summary><p>Follow a vehicle from service booking to final invoice.</p><p>Job cards tie repair tasks and spare parts to the vehicle. Customers can review requests in the portal, and staff can look up past service records.</p><p class="stack">Odoo · Portal · Invoicing</p></details>
-<details data-type="Automation"><summary>Project SOPs</summary><p>Turn standard operating procedures into repeatable project tasks.</p><p>A template creates stages and tasks. An update wizard adds missing steps without duplicating tasks already assigned to the team.</p><p class="stack">Python · Odoo Project · XML</p></details>
-<details data-type="ERP"><summary>Tender management</summary><p>Track bids, deposits and refunds through the tender lifecycle.</p><p>The workflow records tender fees, guarantees and bid amounts. Award and refund actions connect the tender to the corresponding purchase or sales order.</p><p class="stack">Odoo · Purchase · Sales</p></details>
-<details data-type="Automation"><summary>Event registration</summary><p>Issue registration numbers and send confirmation emails.</p><p>A yearly sequence gives each booking a reference. Staff can confirm or cancel entries and use templates for attendee communication.</p><p class="stack">Python · Email templates · XML</p></details>
-<details data-type="ERP"><summary>Courier pricing</summary><p>Calculate delivery charges from shipment details.</p><p>Pricing rules take distance, package weight and dimensions into account so staff can quote a delivery consistently.</p><p class="stack">Python · Odoo</p></details>
-<details data-type="Integrations"><summary>QuickBooks connector</summary><p>Integration in development for connecting Odoo to QuickBooks.</p><p>The design covers authorization, the redirect back to Odoo and token renewal. Accounting data synchronization is a planned step.</p><p class="stack">OAuth 2.0 · Python · REST</p></details>
-<details data-type="Automation"><summary>Telegram welcome bot</summary><p>Welcome new members when they join a Telegram group.</p><p>A Python bot handles member arrivals. The repository includes separate startup and test scripts.</p><p class="stack">Python · Telegram</p><a href="https://github.com/Dhruv8758/telegram-welcome-bot">View repository ↗︎</a></details>
-<details data-type="Web"><summary>Scrape Genie</summary><p>A second-hand marketplace for buyers and sellers.</p><p>The project explores how people can list used goods for resale and find affordable items to reuse.</p><p class="stack">React · TypeScript · Vite</p><a href="https://github.com/Dhruv8758/thrift-harmony-trade">View repository ↗︎</a></details>
+</div><div class="archive"><details data-type="ERP"><summary>Supply chain &amp; inventory<span class="kind" aria-hidden="true">ERP</span></summary><p>Track products from purchase receipts through sales and deliveries.</p><p>Shared product records keep purchasing and sales aligned. Partial deliveries leave a backorder, while stock moves trace quantities by location and lot.</p><p class="stack">Python · Inventory · Purchasing</p></details>
+<details data-type="ERP"><summary>HR &amp; payroll<span class="kind" aria-hidden="true">ERP</span></summary><p>Manage employee records, leave requests and payroll approvals.</p><p>HR teams can apply attendance policies and review requests alongside employee records and reports.</p><p class="stack">Odoo HR · Python · QWeb</p></details>
+<details data-type="Automation"><summary>Attendance &amp; breaks<span class="kind" aria-hidden="true">Automation</span></summary><p>Calculate working hours and route missed punches for review.</p><p>Break intervals are deducted from worked time. Employees can submit a correction, managers can approve or reject it, and scheduled jobs close forgotten checkouts.</p><p class="stack">Python · OWL · Scheduled actions</p></details>
+<details data-type="ERP"><summary>Cash flow management<span class="kind" aria-hidden="true">ERP</span></summary><p>Review income and expenses by business partner.</p><p>Statement imports feed a transaction history so users can trace individual entries behind partner totals and cash flow reports.</p><p class="stack">Python · Odoo · Reporting</p></details>
+<details data-type="ERP"><summary>Garage management<span class="kind" aria-hidden="true">ERP</span></summary><p>Follow a vehicle from service booking to final invoice.</p><p>Job cards tie repair tasks and spare parts to the vehicle. Customers can review requests in the portal, and staff can look up past service records.</p><p class="stack">Odoo · Portal · Invoicing</p></details>
+<details data-type="Automation"><summary>Project SOPs<span class="kind" aria-hidden="true">Automation</span></summary><p>Turn standard operating procedures into repeatable project tasks.</p><p>A template creates stages and tasks. An update wizard adds missing steps without duplicating tasks already assigned to the team.</p><p class="stack">Python · Odoo Project · XML</p></details>
+<details data-type="ERP"><summary>Tender management<span class="kind" aria-hidden="true">ERP</span></summary><p>Track bids, deposits and refunds through the tender lifecycle.</p><p>The workflow records tender fees, guarantees and bid amounts. Award and refund actions connect the tender to the corresponding purchase or sales order.</p><p class="stack">Odoo · Purchase · Sales</p></details>
+<details data-type="Automation"><summary>Event registration<span class="kind" aria-hidden="true">Automation</span></summary><p>Issue registration numbers and send confirmation emails.</p><p>A yearly sequence gives each booking a reference. Staff can confirm or cancel entries and use templates for attendee communication.</p><p class="stack">Python · Email templates · XML</p></details>
+<details data-type="ERP"><summary>Courier pricing<span class="kind" aria-hidden="true">ERP</span></summary><p>Calculate delivery charges from shipment details.</p><p>Pricing rules take distance, package weight and dimensions into account so staff can quote a delivery consistently.</p><p class="stack">Python · Odoo</p></details>
+<details data-type="Integrations"><summary>QuickBooks connector<span class="kind" aria-hidden="true">Integrations</span></summary><p>Integration in development for connecting Odoo to QuickBooks.</p><p>The design covers authorization, the redirect back to Odoo and token renewal. Accounting data synchronization is a planned step.</p><p class="stack">OAuth 2.0 · Python · REST</p></details>
+<details data-type="Automation"><summary>Telegram welcome bot<span class="kind" aria-hidden="true">Automation</span></summary><p>Welcome new members when they join a Telegram group.</p><p>A Python bot handles member arrivals. The repository includes separate startup and test scripts.</p><p class="stack">Python · Telegram</p><a href="https://github.com/Dhruv8758/telegram-welcome-bot">View repository ↗︎</a></details>
+<details data-type="Web"><summary>Scrape Genie<span class="kind" aria-hidden="true">Web</span></summary><p>A second-hand marketplace for buyers and sellers.</p><p>The project explores how people can list used goods for resale and find affordable items to reuse.</p><p class="stack">React · TypeScript · Vite</p><a href="https://github.com/Dhruv8758/thrift-harmony-trade">View repository ↗︎</a></details>
 </div></section>
 <div id="about"><section><small>About me</small><h2>Experience &amp; skills</h2>
 <div class="columns"><div class="panel">
@@ -420,6 +506,7 @@ footer .links a:hover{color:var(--blue)}
 <b>Tools &amp; platforms</b><p>Git, Linux, macOS and Windows</p><div class="skill-jump" hidden><b style="width:100%">Explore projects by skill</b><button value="Python">Python ↗︎</button><button value="OWL">OWL ↗︎</button><button value="Playwright">Playwright ↗︎</button><button value="OAuth">OAuth ↗︎</button></div></div></div></section></div></main>
 <footer id="contact"><section><div><small>Contact</small><h2>Let’s build something.</h2><a class="mail" href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com</a></div>
 <div class="links"><a href="https://linkedin.com/in/bhuva-dhruv">LinkedIn<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/Dhruv8758">GitHub<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="tel:+918758448717">Call me</a><a href="#top">Top<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></section></footer>
+<dialog id="project-view" aria-labelledby="project-title"><button type="button" class="close" aria-label="Close project">×</button><small>Interactive demo</small><h3 id="project-title"></h3></dialog>
 <script>const filters = document.querySelector('#filters');
 filters.hidden = false;
 const finder = document.querySelector('#finder');
@@ -636,5 +723,29 @@ skillJump.addEventListener('click',event=>{
   filters.firstElementChild.click();
   document.querySelector('#projects').scrollIntoView();
   search.focus({preventScroll:true});
+});
+const wideView=matchMedia('(min-width:960px)');
+const viewer=document.querySelector('#project-view');
+let originCard;
+viewer.querySelector('button').onclick=()=>viewer.close();
+viewer.onclick=e=>{
+  if(e.target!==viewer)return;
+  const box=viewer.getBoundingClientRect();
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)viewer.close();
+};
+viewer.addEventListener('close',()=>{
+  originCard.append(viewer.querySelector('.copy'));
+  originCard.querySelector('summary').focus({preventScroll:true});
+});
+document.querySelectorAll('.grid article summary').forEach(summary=>{
+  summary.addEventListener('click',event=>{
+    if(!wideView.matches || !viewer.showModal || summary.parentElement.open)return;
+    event.preventDefault();
+    originCard=summary.parentElement;
+    viewer.querySelector('h3').textContent=summary.querySelector('b').textContent;
+    viewer.append(originCard.querySelector('.copy'));
+    viewer.showModal();
+    viewer.scrollTop=0;
+  });
 });
 </script></body></html>
