@@ -351,6 +351,23 @@ footer .links a:hover{color:var(--blue)}
 .night #finder label{color:var(--ink)}
 .night input::placeholder{color:#bab4d0}
 .night .btn:first-child,.night button[aria-pressed=true]{background:linear-gradient(120deg,#5638cc,#7251c9);border-color:#8d76dc}
+/* Wide screens retain the mobile emphasis on the introduction. */
+@media (min-width:741px){
+  .hero section{padding-block:clamp(54px,5.1vw,78px)}
+  .intro{max-width:64%}
+  .intro h1{font-size:clamp(56px,7.7vw,99px);margin:14px 0 .3em}
+  .intro strong{font-size:clamp(23px,2.5vw,34px)}
+  .intro p{font-size:clamp(17px,1.45vw,20px);max-width:49ch;text-wrap:balance;line-height:1.55}
+  .hero .ring{right:-5%;width:44%;max-width:480px;opacity:.64;mask-image:linear-gradient(95deg,transparent 1%,#000 52%,#000 70%,transparent 100%)}
+  .night .hero .ring{filter:brightness(1.28);opacity:.66}
+  .hero:after{mask-image:linear-gradient(105deg,transparent 55%,black)}
+  footer section{flex-direction:column;justify-content:center;text-align:center;gap:12px;padding-block:44px 36px}
+  footer h2{margin:9px 0 12px;letter-spacing:-.045em}
+  footer .mail{font-size:18px;font-weight:500}
+  footer .links{justify-content:center;gap:28px;position:relative}
+  footer .links a{font-size:15px}
+  footer .links a+a:before{content:"";width:4px;height:4px;background:currentColor;opacity:.36;border-radius:50%;position:absolute;margin-left:-16px}
+}
 </style></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" hidden type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
 <main><div class="hero"><section>
