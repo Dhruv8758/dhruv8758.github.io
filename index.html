@@ -494,6 +494,24 @@ html:has(#project-view[open]){overflow:hidden}
  .hero .btn svg{width:14px;height:14px}
 }
 @media(pointer:coarse){.hero .btn{min-height:40px}}
+
+@media(prefers-reduced-motion:no-preference){
+ @keyframes shineTitle{from{background-position:100% 0}to{background-position:0% 0}}
+ @supports (background-clip:text){
+  h2.arrive{
+   background-image:linear-gradient(110deg,currentColor 34%,#9364fc 44%,#fc879b 49%,#966afe 54%,currentColor 64%);
+   background-size:310% 100%;background-clip:text;-webkit-text-fill-color:transparent;
+   animation:shineTitle 1.05s ease-out;
+  }
+ }
+ .stop:before{transition:background .35s,box-shadow .45s}
+ .stop.arrive:before{background:#8059ee;box-shadow:0 0 0 5px #9568ff29}
+ @keyframes iconArrival{from{scale:.72;rotate:-14deg}65%{scale:1.08;rotate:4deg}to{scale:1;rotate:0deg}}
+ article.arrive .symbol svg{animation:iconArrival .63s ease-out both}
+ .links a svg,.skill-jump button{transition:translate .22s ease}
+ .links a:is(:hover,:focus-visible) svg{translate:2px -3px}
+ .skill-jump button:is(:hover,:focus-visible){translate:0 -3px}
+}
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
 <main><div class="hero"><svg class="silk" aria-hidden="true" viewBox="0 0 600 480" preserveAspectRatio="none" fill="none">
@@ -641,20 +659,28 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
   const observer = new IntersectionObserver(entries => {
     let order = 0;
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
       const el = entry.target;
-      observer.unobserve(el);
+      if (!entry.isIntersecting) {
+        if (entry.boundingClientRect.top >= innerHeight) el.classList.remove('arrive');
+        continue;
+      }
+      if (el.classList.contains('arrive')) continue;
+      el.classList.add('arrive');
+      if (el.matches('h2')) continue;
       if (!motion.matches || entry.boundingClientRect.top < 0 || el.matches(':focus-within')) continue;
       const row = el.matches('details');
+      const compact = el.matches('.stop,.panel>p,.panel>b,.links a,.mail');
       const animation = el.animate([
-        {opacity:0.35, transform:el.matches('article') && innerWidth >= 741 ? 'none' : row ? 'translateX(-12px)' : 'translateY(26px)'},
+        {opacity:0.35, transform:el.matches('article') && innerWidth >= 741 ? 'none' : row ? 'translateX(-12px)' : compact ? 'translateY(10px)' : 'translateY(18px)'},
         {opacity:1, transform:'none'}
-      ], {duration:row ? 380 : 580, delay:Math.min(order++,3)*65,
+      ], {duration:row || compact ? 420 : 540, delay:Math.min(order++,4)*48,
           easing:'cubic-bezier(.2,.75,.25,1)', fill:'backwards'});
-      el.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) animation.cancel(); }, {once:true});
+      animation.onfinish = animation.oncancel = () => el.removeEventListener('focusin', cancelEntry);
+      function cancelEntry() { animation.cancel(); }
+      el.addEventListener('focusin', cancelEntry);
     }
   }, {threshold:0.04});
-  document.querySelectorAll('article,.archive details,.panel,footer section').forEach(el => observer.observe(el));
+  document.querySelectorAll('h2,article,.archive details,.stop,.panel>b,.panel>p,.skill-jump,footer .mail,footer .links a').forEach(el => observer.observe(el));
 }
 
 const sections = [...document.querySelectorAll('nav a:not(.logo)')];
