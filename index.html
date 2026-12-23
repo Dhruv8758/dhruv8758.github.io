@@ -516,11 +516,17 @@ html:has(#project-view[open]){overflow:hidden}
 
 html.welcoming{overflow:hidden}
 .welcoming body> :is(header,main,footer){display:none}
-#welcome{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:none;padding:0;overflow:auto;color:#faf8ff;background:radial-gradient(ellipse at 50% 44%,#34225f,transparent 60%),linear-gradient(155deg,#100f22,#191531 60%,#2e1640)}
+#welcome{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;border:none;padding:0;overflow:auto;color:#faf8ff;background:transparent;overflow-x:hidden}
+#welcome .door{position:fixed;inset:0 auto 0 0;width:50.1%;background:radial-gradient(ellipse at 50% 44%,#34225f,transparent 60%),linear-gradient(155deg,#100f22,#191531 60%,#2e1640);background-size:100vw 100%;pointer-events:none}
+#welcome .door.right{left:auto;right:0;background-position:right}
+#welcome .door span{position:absolute;top:50%;translate:0 -50%;right:12px;font:400 clamp(60px,14vw,132px)/1 monospace;color:#d4bcff;opacity:0;text-shadow:0 0 42px #b377ff}
+#welcome .right span{right:auto;left:12px;color:#ffa7cc}
 #welcome::backdrop{background:transparent}
 #welcome[open]{display:grid;place-items:center}
 #welcome .invitation{position:relative;text-align:center;padding:32px 0;z-index:1}
-#welcome .monogram{font:600 18px monospace;color:#c9beff;letter-spacing:-1px}
+#welcome .monogram{display:flex;align-items:center;justify-content:center;gap:9px;font:500 30px/1 monospace;color:#bc9eff;letter-spacing:-1px}
+#welcome .monogram b{color:#faf7ff;font-size:24px}
+#welcome .monogram span:last-child{color:#ffa7cc}
 #welcome h2{position:relative;font:750 clamp(36px,11vw,100px)/1.12 system-ui;letter-spacing:-.075em;margin:24px auto 14px;width:max-content}
 #welcome h2 span{background:linear-gradient(115deg,#bcabff,#d782ff,#ff9bbd);background-clip:text;color:transparent}
 #welcome h2 svg{position:absolute;right:-.49em;top:-.09em;width:.48em;overflow:visible}
@@ -530,25 +536,38 @@ html.welcoming{overflow:hidden}
 #welcome button:hover svg{translate:4px 0}
 #welcome .tide{position:absolute;bottom:0;left:0;width:100%;height:32%;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
- #welcome[open] .invitation>*{animation:inviting .7s cubic-bezier(.2,.8,.2,1) backwards}
- #welcome .invitation>h2{animation-delay:.1s}
- #welcome .invitation>p{animation-delay:.19s}
- #welcome .invitation>button{animation-delay:.28s}
+ #welcome[open] .monogram{animation:brandIn 1s cubic-bezier(.22,.72,.18,1) both}
+ #welcome .monogram span{animation:bracket .55s ease-out both}
+ #welcome .monogram span:last-child{--side:1}
+ #welcome .monogram b{animation:inviting .45s .18s backwards}
+ @keyframes bracket{from{opacity:0;transform:translateX(calc(var(--side,-1)*28px))}}
+ @keyframes brandIn{0%,36%{transform:translateY(92px) scale(1.85)}}
+ #welcome[open] .invitation>:not(.monogram){animation:inviting .62s .52s cubic-bezier(.2,.8,.2,1) backwards}
+ #welcome[open] .invitation>p{animation-delay:.64s}
+ #welcome[open] .invitation>button{animation-delay:.74s}
  #welcome button svg{transition:translate .2s}
- #welcome[open] .tide g{animation:drift 4s ease-in-out backwards}
+ #welcome[open] .tide g{animation:drift 3s ease-in-out backwards}
  @keyframes inviting{from{opacity:0;transform:translateY(16px)}}
- @keyframes drift{from{transform:translate(-110px,60px);opacity:0}}
- #welcome.depart{animation:liftVeil .75s cubic-bezier(.66,0,.22,1) forwards;pointer-events:none}
- @keyframes liftVeil{from{clip-path:ellipse(150% 150% at 50% 0)}to{clip-path:ellipse(100% 0% at 50% 0)}}
- .opening .hero .intro,.opening .hero .silk,.opening #projects{animation:inviting .75s .32s backwards}
+ @keyframes drift{from{transform:translate(-60px,55px);opacity:0}}
+ #welcome.depart{pointer-events:none}
+ #welcome.depart :is(.invitation,.tide){animation:dissolve .19s forwards}
+ #welcome.depart .door{animation:part .68s .21s cubic-bezier(.68,0,.18,1) forwards}
+ #welcome.depart .right{--exit:101%}
+ #welcome.depart .door span{animation:illuminate .72s .1s both}
+ @keyframes dissolve{to{opacity:0;scale:.94}}
+ @keyframes illuminate{0%,100%{opacity:0}25%,68%{opacity:1}}
+ @keyframes part{to{transform:translateX(var(--exit,-101%))}}
+ .opening .hero .intro,.opening #projects{animation:inviting .75s .32s backwards}
+
  .opening .hero .ink path{animation-delay:.58s}
  .opening .hero .spark path{animation-delay:1.27s}
  .opening .hero .spark path:last-child{animation-delay:1.45s}
 }
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><dialog id="welcome" aria-labelledby="welcome-name">
+<div class="door" aria-hidden="true"><span>{</span></div><div class="door right" aria-hidden="true"><span>}</span></div>
 <svg class="tide" viewBox="0 0 1200 300" preserveAspectRatio="none" fill="none" aria-hidden="true"><defs><linearGradient id="dusk"><stop stop-color="#8770ff"/><stop offset=".55" stop-color="#c07eff"/><stop offset="1" stop-color="#ff967e"/></linearGradient></defs><g stroke="url(#dusk)" opacity=".46"><path d="M-50 85 C300 420 620 -140 1280 180"/><path d="M-50 88 C300 408 620 -126 1280 176"/><path d="M-50 91 C300 396 620 -112 1280 172"/><path d="M-50 94 C300 384 620 -98 1280 168"/><path d="M-50 97 C300 372 620 -84 1280 164"/><path d="M-50 100 C300 360 620 -70 1280 160"/><path d="M-50 103 C300 348 620 -56 1280 156"/><path d="M-50 106 C300 336 620 -42 1280 152"/><path d="M-50 109 C300 324 620 -28 1280 148"/><path d="M-50 112 C300 312 620 -14 1280 144"/><path d="M-50 115 C300 300 620 0 1280 140"/><path d="M-50 118 C300 288 620 14 1280 136"/><path d="M-50 121 C300 276 620 28 1280 132"/><path d="M-50 124 C300 264 620 42 1280 128"/><path d="M-50 127 C300 252 620 56 1280 124"/><path d="M-50 130 C300 240 620 70 1280 120"/><path d="M-50 133 C300 228 620 84 1280 116"/><path d="M-50 136 C300 216 620 98 1280 112"/><path d="M-50 139 C300 204 620 112 1280 108"/><path d="M-50 142 C300 192 620 126 1280 104"/><path d="M-50 145 C300 180 620 140 1280 100"/><path d="M-50 148 C300 168 620 154 1280 96"/><path d="M-50 151 C300 156 620 168 1280 92"/><path d="M-50 154 C300 144 620 182 1280 88"/><path d="M-50 157 C300 132 620 196 1280 84"/><path d="M-50 160 C300 120 620 210 1280 80"/><path d="M-50 163 C300 108 620 224 1280 76"/><path d="M-50 166 C300 96 620 238 1280 72"/><path d="M-50 169 C300 84 620 252 1280 68"/><path d="M-50 172 C300 72 620 266 1280 64"/><path d="M-50 175 C300 60 620 280 1280 60"/><path d="M-50 178 C300 48 620 294 1280 56"/><path d="M-50 181 C300 36 620 308 1280 52"/><path d="M-50 184 C300 24 620 322 1280 48"/><path d="M-50 187 C300 12 620 336 1280 44"/><path d="M-50 190 C300 0 620 350 1280 40"/></g></svg>
-<div class="invitation"><div class="monogram" aria-hidden="true">{ DB }</div>
+<div class="invitation"><div class="monogram" aria-hidden="true"><span>{</span><b>DB</b><span>}</span></div>
 <h2 id="welcome-name">Dhruv <span>Bhuva</span><svg class="spark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#8750e3" d="M18 9Q19 26 35 27Q19 28 18 45Q17 28 1 27Q17 26 18 9"/><path fill="#fc895f" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg></h2>
 <p>Python &amp; Odoo Developer</p>
 <button type="button" autofocus>Explore portfolio <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></dialog>
@@ -561,6 +580,7 @@ html.welcoming{overflow:hidden}
     if (welcome.classList.contains('depart')) return;
     root.classList.remove('welcoming');
     root.classList.add('opening');
+    requestAnimationFrame(() => window.dispatchEvent(new Event("scroll")));
     window.scrollTo({top:0,behavior:'instant'});
     function finish() {
       welcome.close();
@@ -569,7 +589,7 @@ html.welcoming{overflow:hidden}
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !welcome.animate) finish();
     else {
       welcome.classList.add('depart');
-      setTimeout(finish,760);
+      setTimeout(finish,910);
     }
     setTimeout(()=>root.classList.remove('opening'),2200);
   }
