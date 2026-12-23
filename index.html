@@ -516,10 +516,14 @@ html:has(#project-view[open]){overflow:hidden}
 
 #welcome{display:none}
 @media(prefers-reduced-motion:no-preference){
- .premiere #welcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;color:#faf8ff;animation:dawn 1.08s 1.6s cubic-bezier(.68,0,.22,1) forwards}
- @keyframes dawn{to{transform:translateY(-102%);visibility:hidden}}
- .premiere #welcome .invitation{animation:recede .61s 1.55s ease-in forwards}
- @keyframes recede{to{opacity:0;transform:translateY(13vh) scale(.91)}}
+ .premiere #welcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;color:#faf8ff}
+ #welcome .flare{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;filter:drop-shadow(0 0 7px #fb9bff) drop-shadow(0 0 16px #ab79ff)}
+ #welcome .starsign g:first-child{--meet:11.5px}
+ #welcome .starsign g:last-child{--meet:-11.5px}
+ #welcome .starsign>g>.comet{animation:followStars 1.32s ease-in-out backwards,meet .32s 1.32s ease-in forwards}
+ @keyframes meet{to{translate:var(--meet) 0}}
+ #welcome .invitation{animation:recede .45s 1.64s ease-out forwards}
+ @keyframes recede{to{opacity:0;scale:1.07}}
  .premiere .hero :is(.ink,.spark) path{animation-play-state:paused}
 }
 #welcome{background:radial-gradient(ellipse at 50% 38%,#41296c99,transparent 49%),radial-gradient(ellipse at 65% 120%,#bf537d 0%,#49236d 23%,transparent 48%),linear-gradient(#080b20,#191537)}
@@ -548,6 +552,7 @@ html:has(#project-view[open]){overflow:hidden}
 }
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><div id="welcome" aria-hidden="true">
+<svg class="flare" aria-hidden="true"><path fill="none" stroke="#fff0fe" stroke-width="5"/></svg>
 <svg class="nightfield" aria-hidden="true" fill="#eee4ff"><circle cx="81%" cy="14%" r="0.5" opacity=".7"/><circle cx="35%" cy="31%" r="0.7" opacity=".3"/><circle cx="94%" cy="13%" r="0.5" opacity=".6"/><circle cx="54%" cy="4%" r="0.5" opacity=".2"/><circle cx="27%" cy="29%" r="0.5" opacity=".6"/><circle cx="25%" cy="91%" r="1.3" opacity=".3"/><circle cx="57%" cy="75%" r="1" opacity=".8"/><circle cx="0%" cy="97%" r="0.7" opacity=".7"/><circle cx="54%" cy="43%" r="1" opacity=".3"/><circle cx="27%" cy="97%" r="1" opacity=".2"/><circle cx="11%" cy="48%" r="0.5" opacity=".4"/><circle cx="44%" cy="77%" r="1" opacity=".8"/><circle cx="5%" cy="93%" r="1.3" opacity=".6"/><circle cx="15%" cy="48%" r="0.5" opacity=".6"/><circle cx="37%" cy="80%" r="1" opacity=".6"/><circle cx="24%" cy="90%" r="0.5" opacity=".2"/><circle cx="84%" cy="29%" r="1" opacity=".2"/><circle cx="29%" cy="12%" r="1.3" opacity=".4"/><circle cx="58%" cy="81%" r="1" opacity=".3"/><circle cx="47%" cy="45%" r="0.7" opacity=".7"/><circle cx="34%" cy="89%" r="0.5" opacity=".6"/><circle cx="81%" cy="21%" r="0.7" opacity=".3"/><circle cx="59%" cy="48%" r="1" opacity=".7"/><circle cx="88%" cy="71%" r="0.7" opacity=".7"/><circle cx="41%" cy="98%" r="0.5" opacity=".3"/><circle cx="4%" cy="40%" r="1.3" opacity=".4"/><circle cx="8%" cy="27%" r="1" opacity=".3"/><circle cx="83%" cy="63%" r="1.3" opacity=".7"/><circle cx="58%" cy="18%" r="1" opacity=".3"/><circle cx="31%" cy="95%" r="1" opacity=".7"/><circle cx="74%" cy="54%" r="1.3" opacity=".4"/><circle cx="28%" cy="17%" r="1.3" opacity=".2"/><circle cx="96%" cy="6%" r="0.5" opacity=".3"/><circle cx="80%" cy="20%" r="1.3" opacity=".6"/><circle cx="8%" cy="49%" r="1.3" opacity=".6"/><circle cx="59%" cy="67%" r="1" opacity=".6"/><circle cx="1%" cy="87%" r="0.5" opacity=".7"/><circle cx="68%" cy="96%" r="1" opacity=".8"/><circle cx="82%" cy="43%" r="0.5" opacity=".4"/><circle cx="55%" cy="20%" r="1.3" opacity=".2"/><circle cx="92%" cy="92%" r="1" opacity=".6"/><circle cx="97%" cy="22%" r="0.5" opacity=".8"/><circle cx="80%" cy="38%" r="0.7" opacity=".3"/><circle cx="47%" cy="97%" r="0.7" opacity=".6"/><circle cx="99%" cy="67%" r="0.5" opacity=".6"/><circle cx="41%" cy="62%" r="0.5" opacity=".2"/><circle cx="46%" cy="39%" r="0.7" opacity=".2"/><circle cx="30%" cy="72%" r="0.5" opacity=".2"/><circle cx="93%" cy="62%" r="0.5" opacity=".8"/><circle cx="68%" cy="98%" r="0.7" opacity=".3"/><circle cx="84%" cy="60%" r="0.7" opacity=".4"/><circle cx="67%" cy="77%" r="1.3" opacity=".3"/><circle cx="69%" cy="96%" r="0.7" opacity=".7"/><circle cx="39%" cy="51%" r="1" opacity=".5"/><circle cx="66%" cy="57%" r="0.5" opacity=".3"/><circle cx="28%" cy="8%" r="1" opacity=".2"/><circle cx="75%" cy="70%" r="0.7" opacity=".6"/><circle cx="28%" cy="0%" r="0.5" opacity=".7"/><circle cx="80%" cy="7%" r="0.7" opacity=".2"/><circle cx="4%" cy="42%" r="0.5" opacity=".6"/><circle cx="30%" cy="35%" r="1.3" opacity=".3"/><circle cx="69%" cy="16%" r="1.3" opacity=".3"/><circle cx="60%" cy="52%" r="0.7" opacity=".2"/><circle cx="12%" cy="84%" r="1.3" opacity=".4"/><circle cx="54%" cy="52%" r="1.3" opacity=".8"/><circle cx="93%" cy="6%" r="0.5" opacity=".2"/><circle cx="51%" cy="93%" r="1" opacity=".8"/><circle cx="13%" cy="31%" r="0.7" opacity=".3"/><circle cx="68%" cy="57%" r="0.7" opacity=".5"/><circle cx="23%" cy="35%" r="1.3" opacity=".3"/><circle cx="9%" cy="56%" r="0.5" opacity=".2"/><circle cx="83%" cy="69%" r="0.5" opacity=".2"/><circle cx="96%" cy="30%" r="0.7" opacity=".5"/><circle cx="62%" cy="61%" r="0.7" opacity=".8"/><circle cx="51%" cy="7%" r="0.7" opacity=".5"/><circle cx="0%" cy="49%" r="1" opacity=".8"/><circle cx="58%" cy="36%" r="1.3" opacity=".7"/><circle cx="93%" cy="71%" r="1.3" opacity=".3"/><circle cx="24%" cy="37%" r="0.7" opacity=".2"/><circle cx="74%" cy="94%" r="0.5" opacity=".7"/><circle cx="40%" cy="7%" r="0.5" opacity=".6"/><circle cx="61%" cy="64%" r="0.7" opacity=".2"/><circle cx="65%" cy="10%" r="0.7" opacity=".2"/><circle cx="76%" cy="8%" r="0.7" opacity=".5"/><circle cx="15%" cy="72%" r="0.7" opacity=".6"/><circle cx="76%" cy="5%" r="0.5" opacity=".5"/><circle cx="84%" cy="74%" r="1" opacity=".4"/><circle cx="26%" cy="85%" r="1" opacity=".3"/><circle cx="33%" cy="50%" r="0.7" opacity=".7"/><circle cx="82%" cy="38%" r="1.3" opacity=".4"/><circle cx="96%" cy="9%" r="0.5" opacity=".5"/><circle cx="79%" cy="72%" r="0.5" opacity=".2"/><circle cx="68%" cy="27%" r="1" opacity=".3"/><circle cx="44%" cy="8%" r="0.7" opacity=".4"/><circle cx="36%" cy="20%" r="1.3" opacity=".8"/><circle cx="69%" cy="90%" r="1" opacity=".6"/><circle cx="83%" cy="67%" r="0.5" opacity=".7"/><circle cx="70%" cy="38%" r="0.5" opacity=".3"/><circle cx="33%" cy="14%" r="0.5" opacity=".7"/><circle cx="70%" cy="19%" r="1" opacity=".4"/><circle cx="77%" cy="26%" r="1" opacity=".3"/><circle cx="87%" cy="81%" r="1" opacity=".6"/><circle cx="62%" cy="32%" r="0.5" opacity=".2"/><circle cx="81%" cy="54%" r="1" opacity=".2"/><circle cx="0%" cy="42%" r="0.7" opacity=".7"/><circle cx="33%" cy="20%" r="1.3" opacity=".6"/><circle cx="90%" cy="54%" r="0.5" opacity=".2"/><circle cx="9%" cy="88%" r="0.7" opacity=".6"/></svg><div class="invitation"><svg class="starsign" aria-hidden="true" viewBox="0 0 200 100"><g color="#b2a1ff"><path class="trace" pathLength="1" d="M87 50 70 18 45 10 16 10 16 90 45 90 70 82 87 50" stroke="currentColor"/><g class="nodes" fill="white"><circle cx="87" cy="50" r="2.6"/><circle cx="70" cy="18" r="2.6"/><circle cx="45" cy="10" r="2.6"/><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="90" r="2.6"/><circle cx="45" cy="90" r="2.6"/><circle cx="70" cy="82" r="2.6"/><circle cx="87" cy="50" r="2.6"/></g><path class="comet" style="offset-path:path('M87 50 70 18 45 10 16 10 16 90 45 90 70 82 87 50')" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12" fill="white"/></g><g color="#ffa9d6"><path class="trace" pathLength="1" d="M167 50 110 50 110 10 156 10 180 23 180 39 167 50 185 62 185 78 165 90 110 90 110 50" stroke="currentColor"/><g class="nodes" fill="white"><circle cx="167" cy="50" r="2.6"/><circle cx="110" cy="50" r="2.6"/><circle cx="110" cy="10" r="2.6"/><circle cx="156" cy="10" r="2.6"/><circle cx="180" cy="23" r="2.6"/><circle cx="180" cy="39" r="2.6"/><circle cx="167" cy="50" r="2.6"/><circle cx="185" cy="62" r="2.6"/><circle cx="185" cy="78" r="2.6"/><circle cx="165" cy="90" r="2.6"/><circle cx="110" cy="90" r="2.6"/><circle cx="110" cy="50" r="2.6"/></g><path class="comet" style="offset-path:path('M167 50 110 50 110 10 156 10 180 23 180 39 167 50 185 62 185 78 165 90 110 90 110 50')" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12" fill="white"/></g></svg>
 <h2 id="welcome-name">Dhruv <span>Bhuva</span><svg class="spark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#8750e3" d="M18 9Q19 26 35 27Q19 28 18 45Q17 28 1 27Q17 26 18 9"/><path fill="#fc895f" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg></h2>
 <p>Python &amp; Odoo Developer</p>
@@ -559,13 +564,35 @@ html:has(#project-view[open]){overflow:hidden}
   const root = document.documentElement;
   const intro = document.getElementById('welcome');
   root.classList.add('premiere');
+  let frame;
   function finish(){
+    cancelAnimationFrame(frame);
+    clearTimeout(start);
     root.classList.remove('premiere');
     removeEventListener('scroll',finish);
     removeEventListener('keydown',finish);
     intro.removeEventListener('click',finish);
   }
-  intro.addEventListener('animationend', e => {if(e.animationName==='dawn')finish()});
+  // Expand a transparent four-point aperture from the meeting point of the two stars.
+  const start = setTimeout(() => {
+    const mark = intro.querySelector('.starsign').getBoundingClientRect();
+    const x = mark.left + mark.width * .4925, y = mark.top + mark.height / 2;
+    const edge = intro.querySelector('.flare path');
+    const w = intro.clientWidth, h = intro.clientHeight;
+    const began = performance.now();
+    function openStar(now) {
+      const t = Math.max(0,(now-began)/1030);
+      if (t >= 1) return finish();
+      const r = 10 + 95*Math.min(t*5,1) + 2.6*Math.hypot(w,h)*t**3;
+      const k = .13*r;
+      const star = `M${x} ${y-r} Q${x+k} ${y-k} ${x+r} ${y} Q${x+k} ${y+k} ${x} ${y+r} Q${x-k} ${y+k} ${x-r} ${y} Q${x-k} ${y-k} ${x} ${y-r}Z`;
+      edge.setAttribute('d',star);
+      intro.style.clipPath = `path(evenodd, "M0 0H${w}V${h}H0Z ${star}")`;
+      if (!intro.style.clipPath) intro.style.opacity = 1-t;
+      frame = requestAnimationFrame(openStar);
+    }
+    frame = requestAnimationFrame(openStar);
+  },1640);
   addEventListener('scroll',finish,{passive:true});
   addEventListener('keydown',finish);
   intro.addEventListener('click',finish);
