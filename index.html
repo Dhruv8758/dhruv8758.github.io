@@ -517,13 +517,8 @@ html:has(#project-view[open]){overflow:hidden}
 #welcome{display:none}
 @media(prefers-reduced-motion:no-preference){
  .premiere #welcome{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;color:#faf8ff}
- #welcome .flare{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;filter:drop-shadow(0 0 7px #fb9bff) drop-shadow(0 0 16px #ab79ff)}
- #welcome .starsign g:first-child{--meet:11.5px}
- #welcome .starsign g:last-child{--meet:-11.5px}
- #welcome .starsign>g>.comet{animation:followStars 1.32s ease-in-out backwards,meet .32s 1.32s ease-in forwards}
- @keyframes meet{to{translate:var(--meet) 0}}
- #welcome .invitation{animation:recede .45s 1.64s ease-out forwards}
- @keyframes recede{to{opacity:0;scale:1.07}}
+ .premiere .hero .intro h1{transform-origin:0 0}
+ .premiere #welcome-name{transform-origin:0 0}
  .premiere .hero :is(.ink,.spark) path{animation-play-state:paused}
 }
 #welcome{background:radial-gradient(ellipse at 50% 38%,#41296c99,transparent 49%),radial-gradient(ellipse at 65% 120%,#bf537d 0%,#49236d 23%,transparent 48%),linear-gradient(#080b20,#191537)}
@@ -550,9 +545,93 @@ html:has(#project-view[open]){overflow:hidden}
  @keyframes traceStars{from{stroke-dashoffset:1}}
  @keyframes followStars{from{offset-distance:0%}}
 }
+
+/* Shared project and profile surfaces */
+:root{--surface:#fff;--tint:#f2f0ff;--line:#e3e2f1}
+.night{--surface:#201f34;--tint:#302a4b;--line:#393752}
+nav .logo{font-weight:750;letter-spacing:-.05em}
+header{border-color:var(--line)}
+.hero{border-bottom:1px solid var(--line)}
+.hero .intro p{line-height:1.56}
+.hero .btn:first-child,#filters button[aria-pressed=true]{background:linear-gradient(115deg,#5132d8,#7556e7);color:white}
+main{background:#f8f9ff}
+.sunset{display:none}
+#projects>small,#about section>small,footer small{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.15em;font-size:11px}
+#projects>small:before,#about section>small:before,footer small:before{content:"";width:25px;height:3px;border-radius:3px;background:linear-gradient(90deg,#7855ef,#f494b4)}
+#projects #finder{border-radius:14px;box-shadow:0 3px 12px #25136205}
+#filters button{border-color:var(--line)}
+.grid article{overflow:hidden}
+.grid .symbol{position:relative;isolation:isolate;overflow:hidden}
+.grid .text b{letter-spacing:-.03em}
+.grid .text small{letter-spacing:.11em}
+.grid .text small span{color:var(--blue)}
+.grid .symbol .drawing{display:none}
+.grid article summary:after{color:var(--blue)}
+.archive summary{border-radius:8px}
+.archive summary:hover{color:var(--blue)}
+#about{background:linear-gradient(180deg,#f1f1fc,#f1efff)}
+.columns .panel{background:var(--surface);border:1px solid var(--line);box-shadow:0 5px 24px #2b175506}
+.columns .panel:last-child>b{display:block}
+.stop time{font-size:12px;letter-spacing:.015em;color:var(--blue);font-weight:600}
+.stop p,.panel p{line-height:1.55}
+.columns .panel .skill-jump button{border:1px solid var(--line);border-radius:20px;background:var(--tint);padding:7px 10px}
+footer{background:radial-gradient(ellipse at 50% 120%,#d5cbff,transparent 72%),#f1efff;overflow:hidden}
+.night footer{background:radial-gradient(ellipse at 50% 120%,#392869,transparent 73%),#201c35}
+footer:after{content:"";position:absolute;inset:0;background:radial-gradient(#8874e15c 1px,transparent 1.2px) 0 0/17px 17px;mask-image:linear-gradient(90deg,#000,transparent 36% 64%,#000);z-index:-1}
+footer section{flex-direction:column;justify-content:center;text-align:center;gap:16px;border-top:1px solid var(--line)}
+footer small,footer .links{justify-content:center}
+footer small:before{display:none}
+footer .links{gap:9px}
+footer .links a+a:before{display:none}
+footer .links a,.night footer .links a{border:1px solid var(--line);border-radius:40px;background:var(--surface);padding:0 16px;min-height:40px;color:var(--ink);font-size:14px}
+footer .links a:hover{color:var(--blue);text-decoration:none;box-shadow:0 4px 15px #30266112}
+footer .links svg{color:var(--blue)}
+footer .mail{font-weight:550}
+@media(min-width:960px){
+ #projects .grid{align-items:stretch}
+ #projects .grid article summary{min-height:0;height:100%;box-sizing:border-box}
+ #projects .grid .symbol{height:85px;margin-bottom:15px}
+ .grid .symbol:before{display:none}
+ .grid .symbol>svg{display:none}
+ .grid .symbol .drawing{display:block;width:100%;height:100%}
+ .grid .symbol .drawing svg{width:100%;height:100%;padding:0;transform:none;background:none;box-shadow:none;border-radius:0}
+ .grid .text b{min-height:2.45em}
+ #projects .archive{margin-top:28px;gap:0 30px}
+ .archive summary{padding:10px 7px}
+ footer h2{font-size:clamp(38px,4vw,54px)}
+}
+@media(max-width:740px){
+ .hero section{padding:35px 0 36px}
+ #projects{padding-bottom:34px}
+ #projects h2,#about h2{font-size:clamp(26px,7vw,32px);margin:5px 0 15px}
+ .grid{gap:11px}
+ .grid .symbol{border-radius:12px;width:37px;height:37px}
+ .grid article summary{padding:15px 12px;gap:10px}
+ .grid .text b{font-size:17px}
+ .grid .text>span{font-size:14px}
+ .archive{margin-top:15px;border-radius:16px}
+ .columns{gap:14px}
+ #about section{padding:34px 0 26px}
+ .columns .panel{padding:19px;border-radius:17px}
+ .columns .panel:first-child:before{content:"Career & education";display:block;font-size:20px;font-weight:700;letter-spacing:-.04em;margin-bottom:15px}
+ .columns .panel h3{font-size:20px}
+ .columns .panel p{font-size:14px}
+ .columns .panel b{font-size:15px}
+ .skill-jump{padding-top:11px;border-top:1px solid var(--line)}
+ footer section{padding:28px 0 34px}
+ footer .links{gap:6px}
+ footer .links a,.night footer .links a{font-size:12px;gap:3px;padding:0 9px}
+ footer .links svg{width:12px}
+ footer:after{opacity:.38}
+}
+@media(max-width:385px){
+ footer .links{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ footer .links a{justify-content:center}
+}
+.skill-jump button svg{vertical-align:middle}
+@media(max-width:740px){.columns .panel .skill-jump button{font-size:12px;padding:8px 7px}.skill-jump{gap:5px}}
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><div id="welcome" aria-hidden="true">
-<svg class="flare" aria-hidden="true"><path fill="none" stroke="#fff0fe" stroke-width="5"/></svg>
 <svg class="nightfield" aria-hidden="true" fill="#eee4ff"><circle cx="81%" cy="14%" r="0.5" opacity=".7"/><circle cx="35%" cy="31%" r="0.7" opacity=".3"/><circle cx="94%" cy="13%" r="0.5" opacity=".6"/><circle cx="54%" cy="4%" r="0.5" opacity=".2"/><circle cx="27%" cy="29%" r="0.5" opacity=".6"/><circle cx="25%" cy="91%" r="1.3" opacity=".3"/><circle cx="57%" cy="75%" r="1" opacity=".8"/><circle cx="0%" cy="97%" r="0.7" opacity=".7"/><circle cx="54%" cy="43%" r="1" opacity=".3"/><circle cx="27%" cy="97%" r="1" opacity=".2"/><circle cx="11%" cy="48%" r="0.5" opacity=".4"/><circle cx="44%" cy="77%" r="1" opacity=".8"/><circle cx="5%" cy="93%" r="1.3" opacity=".6"/><circle cx="15%" cy="48%" r="0.5" opacity=".6"/><circle cx="37%" cy="80%" r="1" opacity=".6"/><circle cx="24%" cy="90%" r="0.5" opacity=".2"/><circle cx="84%" cy="29%" r="1" opacity=".2"/><circle cx="29%" cy="12%" r="1.3" opacity=".4"/><circle cx="58%" cy="81%" r="1" opacity=".3"/><circle cx="47%" cy="45%" r="0.7" opacity=".7"/><circle cx="34%" cy="89%" r="0.5" opacity=".6"/><circle cx="81%" cy="21%" r="0.7" opacity=".3"/><circle cx="59%" cy="48%" r="1" opacity=".7"/><circle cx="88%" cy="71%" r="0.7" opacity=".7"/><circle cx="41%" cy="98%" r="0.5" opacity=".3"/><circle cx="4%" cy="40%" r="1.3" opacity=".4"/><circle cx="8%" cy="27%" r="1" opacity=".3"/><circle cx="83%" cy="63%" r="1.3" opacity=".7"/><circle cx="58%" cy="18%" r="1" opacity=".3"/><circle cx="31%" cy="95%" r="1" opacity=".7"/><circle cx="74%" cy="54%" r="1.3" opacity=".4"/><circle cx="28%" cy="17%" r="1.3" opacity=".2"/><circle cx="96%" cy="6%" r="0.5" opacity=".3"/><circle cx="80%" cy="20%" r="1.3" opacity=".6"/><circle cx="8%" cy="49%" r="1.3" opacity=".6"/><circle cx="59%" cy="67%" r="1" opacity=".6"/><circle cx="1%" cy="87%" r="0.5" opacity=".7"/><circle cx="68%" cy="96%" r="1" opacity=".8"/><circle cx="82%" cy="43%" r="0.5" opacity=".4"/><circle cx="55%" cy="20%" r="1.3" opacity=".2"/><circle cx="92%" cy="92%" r="1" opacity=".6"/><circle cx="97%" cy="22%" r="0.5" opacity=".8"/><circle cx="80%" cy="38%" r="0.7" opacity=".3"/><circle cx="47%" cy="97%" r="0.7" opacity=".6"/><circle cx="99%" cy="67%" r="0.5" opacity=".6"/><circle cx="41%" cy="62%" r="0.5" opacity=".2"/><circle cx="46%" cy="39%" r="0.7" opacity=".2"/><circle cx="30%" cy="72%" r="0.5" opacity=".2"/><circle cx="93%" cy="62%" r="0.5" opacity=".8"/><circle cx="68%" cy="98%" r="0.7" opacity=".3"/><circle cx="84%" cy="60%" r="0.7" opacity=".4"/><circle cx="67%" cy="77%" r="1.3" opacity=".3"/><circle cx="69%" cy="96%" r="0.7" opacity=".7"/><circle cx="39%" cy="51%" r="1" opacity=".5"/><circle cx="66%" cy="57%" r="0.5" opacity=".3"/><circle cx="28%" cy="8%" r="1" opacity=".2"/><circle cx="75%" cy="70%" r="0.7" opacity=".6"/><circle cx="28%" cy="0%" r="0.5" opacity=".7"/><circle cx="80%" cy="7%" r="0.7" opacity=".2"/><circle cx="4%" cy="42%" r="0.5" opacity=".6"/><circle cx="30%" cy="35%" r="1.3" opacity=".3"/><circle cx="69%" cy="16%" r="1.3" opacity=".3"/><circle cx="60%" cy="52%" r="0.7" opacity=".2"/><circle cx="12%" cy="84%" r="1.3" opacity=".4"/><circle cx="54%" cy="52%" r="1.3" opacity=".8"/><circle cx="93%" cy="6%" r="0.5" opacity=".2"/><circle cx="51%" cy="93%" r="1" opacity=".8"/><circle cx="13%" cy="31%" r="0.7" opacity=".3"/><circle cx="68%" cy="57%" r="0.7" opacity=".5"/><circle cx="23%" cy="35%" r="1.3" opacity=".3"/><circle cx="9%" cy="56%" r="0.5" opacity=".2"/><circle cx="83%" cy="69%" r="0.5" opacity=".2"/><circle cx="96%" cy="30%" r="0.7" opacity=".5"/><circle cx="62%" cy="61%" r="0.7" opacity=".8"/><circle cx="51%" cy="7%" r="0.7" opacity=".5"/><circle cx="0%" cy="49%" r="1" opacity=".8"/><circle cx="58%" cy="36%" r="1.3" opacity=".7"/><circle cx="93%" cy="71%" r="1.3" opacity=".3"/><circle cx="24%" cy="37%" r="0.7" opacity=".2"/><circle cx="74%" cy="94%" r="0.5" opacity=".7"/><circle cx="40%" cy="7%" r="0.5" opacity=".6"/><circle cx="61%" cy="64%" r="0.7" opacity=".2"/><circle cx="65%" cy="10%" r="0.7" opacity=".2"/><circle cx="76%" cy="8%" r="0.7" opacity=".5"/><circle cx="15%" cy="72%" r="0.7" opacity=".6"/><circle cx="76%" cy="5%" r="0.5" opacity=".5"/><circle cx="84%" cy="74%" r="1" opacity=".4"/><circle cx="26%" cy="85%" r="1" opacity=".3"/><circle cx="33%" cy="50%" r="0.7" opacity=".7"/><circle cx="82%" cy="38%" r="1.3" opacity=".4"/><circle cx="96%" cy="9%" r="0.5" opacity=".5"/><circle cx="79%" cy="72%" r="0.5" opacity=".2"/><circle cx="68%" cy="27%" r="1" opacity=".3"/><circle cx="44%" cy="8%" r="0.7" opacity=".4"/><circle cx="36%" cy="20%" r="1.3" opacity=".8"/><circle cx="69%" cy="90%" r="1" opacity=".6"/><circle cx="83%" cy="67%" r="0.5" opacity=".7"/><circle cx="70%" cy="38%" r="0.5" opacity=".3"/><circle cx="33%" cy="14%" r="0.5" opacity=".7"/><circle cx="70%" cy="19%" r="1" opacity=".4"/><circle cx="77%" cy="26%" r="1" opacity=".3"/><circle cx="87%" cy="81%" r="1" opacity=".6"/><circle cx="62%" cy="32%" r="0.5" opacity=".2"/><circle cx="81%" cy="54%" r="1" opacity=".2"/><circle cx="0%" cy="42%" r="0.7" opacity=".7"/><circle cx="33%" cy="20%" r="1.3" opacity=".6"/><circle cx="90%" cy="54%" r="0.5" opacity=".2"/><circle cx="9%" cy="88%" r="0.7" opacity=".6"/></svg><div class="invitation"><svg class="starsign" aria-hidden="true" viewBox="0 0 200 100"><g color="#b2a1ff"><path class="trace" pathLength="1" d="M87 50 70 18 45 10 16 10 16 90 45 90 70 82 87 50" stroke="currentColor"/><g class="nodes" fill="white"><circle cx="87" cy="50" r="2.6"/><circle cx="70" cy="18" r="2.6"/><circle cx="45" cy="10" r="2.6"/><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="90" r="2.6"/><circle cx="45" cy="90" r="2.6"/><circle cx="70" cy="82" r="2.6"/><circle cx="87" cy="50" r="2.6"/></g><path class="comet" style="offset-path:path('M87 50 70 18 45 10 16 10 16 90 45 90 70 82 87 50')" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12" fill="white"/></g><g color="#ffa9d6"><path class="trace" pathLength="1" d="M167 50 110 50 110 10 156 10 180 23 180 39 167 50 185 62 185 78 165 90 110 90 110 50" stroke="currentColor"/><g class="nodes" fill="white"><circle cx="167" cy="50" r="2.6"/><circle cx="110" cy="50" r="2.6"/><circle cx="110" cy="10" r="2.6"/><circle cx="156" cy="10" r="2.6"/><circle cx="180" cy="23" r="2.6"/><circle cx="180" cy="39" r="2.6"/><circle cx="167" cy="50" r="2.6"/><circle cx="185" cy="62" r="2.6"/><circle cx="185" cy="78" r="2.6"/><circle cx="165" cy="90" r="2.6"/><circle cx="110" cy="90" r="2.6"/><circle cx="110" cy="50" r="2.6"/></g><path class="comet" style="offset-path:path('M167 50 110 50 110 10 156 10 180 23 180 39 167 50 185 62 185 78 165 90 110 90 110 50')" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12" fill="white"/></g></svg>
 <h2 id="welcome-name">Dhruv <span>Bhuva</span><svg class="spark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#8750e3" d="M18 9Q19 26 35 27Q19 28 18 45Q17 28 1 27Q17 26 18 9"/><path fill="#fc895f" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg></h2>
 <p>Python &amp; Odoo Developer</p>
@@ -564,35 +643,37 @@ html:has(#project-view[open]){overflow:hidden}
   const root = document.documentElement;
   const intro = document.getElementById('welcome');
   root.classList.add('premiere');
-  let frame;
+  const animations = [];
   function finish(){
-    cancelAnimationFrame(frame);
     clearTimeout(start);
+    animations.forEach(animation => animation.cancel());
     root.classList.remove('premiere');
     removeEventListener('scroll',finish);
     removeEventListener('keydown',finish);
     intro.removeEventListener('click',finish);
   }
-  // Expand a transparent four-point aperture from the meeting point of the two stars.
   const start = setTimeout(() => {
-    const mark = intro.querySelector('.starsign').getBoundingClientRect();
-    const x = mark.left + mark.width * .4925, y = mark.top + mark.height / 2;
-    const edge = intro.querySelector('.flare path');
-    const w = intro.clientWidth, h = intro.clientHeight;
-    const began = performance.now();
-    function openStar(now) {
-      const t = Math.max(0,(now-began)/1030);
-      if (t >= 1) return finish();
-      const r = 10 + 95*Math.min(t*5,1) + 2.6*Math.hypot(w,h)*t**3;
-      const k = .13*r;
-      const star = `M${x} ${y-r} Q${x+k} ${y-k} ${x+r} ${y} Q${x+k} ${y+k} ${x} ${y+r} Q${x-k} ${y+k} ${x-r} ${y} Q${x-k} ${y-k} ${x} ${y-r}Z`;
-      edge.setAttribute('d',star);
-      intro.style.clipPath = `path(evenodd, "M0 0H${w}V${h}H0Z ${star}")`;
-      if (!intro.style.clipPath) intro.style.opacity = 1-t;
-      frame = requestAnimationFrame(openStar);
+    const title = intro.querySelector('h2');
+    const heading = document.querySelector('.hero h1');
+    if (!heading || !intro.animate) return finish();
+    // Match the two name positions throughout the crossfade, even on narrow screens.
+    title.style.animation = 'none';
+    const a = title.getBoundingClientRect(), b = heading.getBoundingClientRect();
+    const dx = b.left-a.left, dy = b.top-a.top;
+    const easing = 'cubic-bezier(.65,0,.2,1)';
+    function play(el,frames,duration,delay=0){
+      const anim = el.animate(frames,{duration,delay,easing,fill:'both'});
+      animations.push(anim);
+      return anim;
     }
-    frame = requestAnimationFrame(openStar);
-  },1640);
+    play(title,[{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(${b.width/a.width},${b.height/a.height})`}],920);
+    play(heading,[{transform:`translate(${-dx}px,${-dy}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],920);
+    intro.querySelectorAll('.starsign,p').forEach(el=>play(el,[{opacity:1},{opacity:0}],290));
+    document.querySelectorAll('.hero .intro > :not(h1),.hero .silk,#projects,header').forEach(el=>
+      play(el,[{opacity:0},{opacity:1}],490,460));
+    play(intro,[{opacity:1},{opacity:0}],590,240);
+    animations[1].onfinish = finish;
+  },1410);
   addEventListener('scroll',finish,{passive:true});
   addEventListener('keydown',finish);
   intro.addEventListener('click',finish);
@@ -613,16 +694,16 @@ html:has(#project-view[open]){overflow:hidden}
 <div id="finder"><label><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search projects by name or skill" placeholder="Search projects or skills"></label><output aria-live="polite"></output></div>
 <div id="filters" role="group" aria-label="Filter projects"><button value="All" aria-pressed="true">All 16</button><button value="ERP" aria-pressed="false">ERP</button><button value="AI" aria-pressed="false">AI</button><button value="Integrations" aria-pressed="false">Integrations</button><button value="Automation" aria-pressed="false">Automation</button><button value="Web" aria-pressed="false">Web</button></div>
 <div id="empty" hidden>No matching projects. <button type="button">Reset filters</button></div><div class="grid"><article data-type="AI">
-<details><summary><span class="symbol iris"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg></span><span class="text"><small>AI</small><b>AI Sales Agent &amp; CRM Copilot</b><span>Score leads and draft follow-ups using live Odoo 19 records.</span></span></summary>
+<details><summary><span class="symbol iris"><span class="drawing" aria-hidden="true"><svg viewBox="0 0 260 85" fill="none"><g stroke="#fff" opacity=".24"><path d="M0 0l-22 85"/><path d="M18 0l-22 85"/><path d="M36 0l-22 85"/><path d="M54 0l-22 85"/><path d="M72 0l-22 85"/><path d="M90 0l-22 85"/><path d="M108 0l-22 85"/><path d="M126 0l-22 85"/><path d="M144 0l-22 85"/><path d="M162 0l-22 85"/><path d="M180 0l-22 85"/><path d="M198 0l-22 85"/><path d="M216 0l-22 85"/><path d="M234 0l-22 85"/><path d="M252 0l-22 85"/><path d="M270 0l-22 85"/><path d="M288 0l-22 85"/></g><path d="M-5 66L52 43L85 57L149 22L190 42L265 8" fill="none" stroke="white" stroke-width="2.5"/><g fill="#6546cb" stroke="white" stroke-width="2"><circle cx="52" cy="43" r="4"/><circle cx="85" cy="57" r="4"/><circle cx="190" cy="42" r="4"/></g><path fill="#5940bd" d="M129 19Q132 40 152 42Q132 44 129 65Q126 44 106 42Q126 40 129 19"/><path fill="white" d="M150 15l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></svg></span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg></span><span class="text"><small>AI</small><b>AI Sales Agent &amp; CRM Copilot</b><span>Score leads and draft follow-ups using live Odoo 19 records.</span></span></summary>
 <div class="copy"><div class="cover iris"><div class="preview" aria-hidden="true"><div class="caption">✦ CRM Copilot <em>Qualified</em></div><div>Lead score <b class="score">88 / 100</b></div><div class="meter"></div><div class="note">Next step · Send a follow-up email</div></div></div><p>Sales teams can ask follow-up questions, parse documents and draft emails or WhatsApp messages. The assistant tracks KPIs and includes an offline fallback.</p><p class="stack">Python · OWL 2 · Gemini · OpenAI</p></div></details></article>
 <article data-type="Integrations">
-<details><summary><span class="symbol mint"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM3 7V4h7l2 2h8v3"/></svg></span><span class="text"><small>Integrations</small><b>Google Drive for Odoo</b><span>Browse Drive folders and manage files from Odoo Documents.</span></span></summary>
+<details><summary><span class="symbol mint"><span class="drawing" aria-hidden="true"><svg viewBox="0 0 260 85" fill="none"><g stroke="#fff" opacity=".24"><path d="M0 0l-22 85"/><path d="M18 0l-22 85"/><path d="M36 0l-22 85"/><path d="M54 0l-22 85"/><path d="M72 0l-22 85"/><path d="M90 0l-22 85"/><path d="M108 0l-22 85"/><path d="M126 0l-22 85"/><path d="M144 0l-22 85"/><path d="M162 0l-22 85"/><path d="M180 0l-22 85"/><path d="M198 0l-22 85"/><path d="M216 0l-22 85"/><path d="M234 0l-22 85"/><path d="M252 0l-22 85"/><path d="M270 0l-22 85"/><path d="M288 0l-22 85"/></g><g fill="#fff" stroke="#369b94"><rect x="94" y="13" width="45" height="56" rx="5" transform="rotate(-13 115 42)"/><rect x="125" y="11" width="43" height="55" rx="5" transform="rotate(10 146 38)"/></g><path d="M90 30h31l7 8h43l-8 35H96Z" fill="#198d86"/><path d="M96 41h77l-9 32H89Z" fill="#36b9ae"/><path d="M123 55l6 6 11-12" stroke="white" stroke-width="3" fill="none"/></svg></span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM3 7V4h7l2 2h8v3"/></svg></span><span class="text"><small>Integrations</small><b>Google Drive for Odoo</b><span>Browse Drive folders and manage files from Odoo Documents.</span></span></summary>
 <div class="copy"><div class="cover mint"><div class="preview" aria-hidden="true"><div class="caption">Documents / Sales <em>Synced</em></div><div class="file"><span>Quotation.pdf</span><b>✓</b></div><div class="file"><span>Price list.xlsx</span><b>✓</b></div><div class="file"><span>Delivery note.pdf</span><b>✓</b></div></div></div><p>OAuth connects a user account. The integration maps folders to their parents, shows thumbnails and handles uploads and deletions across both systems.</p><p class="stack">Python · Google Drive API · OAuth 2.0</p></div></details></article>
 <article data-type="ERP">
-<details><summary><span class="symbol peach"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><span class="text"><small>ERP</small><b>Aaradhya Fabric ERP</b><span>Manage textile sales, field visits and customer balances in one place.</span></span></summary>
+<details><summary><span class="symbol peach"><span class="drawing" aria-hidden="true"><svg viewBox="0 0 260 85" fill="none"><g stroke="#fff" opacity=".24"><path d="M0 0l-22 85"/><path d="M18 0l-22 85"/><path d="M36 0l-22 85"/><path d="M54 0l-22 85"/><path d="M72 0l-22 85"/><path d="M90 0l-22 85"/><path d="M108 0l-22 85"/><path d="M126 0l-22 85"/><path d="M144 0l-22 85"/><path d="M162 0l-22 85"/><path d="M180 0l-22 85"/><path d="M198 0l-22 85"/><path d="M216 0l-22 85"/><path d="M234 0l-22 85"/><path d="M252 0l-22 85"/><path d="M270 0l-22 85"/><path d="M288 0l-22 85"/></g><path d="M130 44l42 15-42 16-42-16Z" fill="#dc7654" stroke="#ba603d" stroke-width="1.4"/><path d="M130 28l42 15-42 16-42-16Z" fill="#ffb48e" stroke="#ba603d" stroke-width="1.4"/><path d="M130 12l42 15-42 16-42-16Z" fill="#fff1d9" stroke="#ba603d" stroke-width="1.4"/><path d="M110 20l41 15" stroke="#cc6339" stroke-width="3"/></svg></span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><span class="text"><small>ERP</small><b>Aaradhya Fabric ERP</b><span>Manage textile sales, field visits and customer balances in one place.</span></span></summary>
 <div class="copy"><div class="cover peach"><div class="preview" aria-hidden="true"><div class="caption">Fabric sales <span>Last 12 months</span></div><div class="bars"><i style="--h:32%"></i><i style="--h:57%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:33%"></i><i style="--h:69%"></i><i style="--h:73%"></i><i style="--h:49%"></i><i style="--h:89%"></i><i style="--h:70%"></i><i style="--h:100%"></i><i style="--h:91%"></i></div><div>Jan <span>Jun</span> Dec</div></div></div><p>Sales staff use OWL dashboards and sales sheets to check inventory and review customer balances in the Khata ledger. Access rules separate staff responsibilities.</p><p class="stack">Odoo ORM · OWL · PostgreSQL</p><a href="https://github.com/Dhruv8758/fabric_erp">View repository ↗︎</a></div></details></article>
 <article data-type="AI">
-<details><summary><span class="symbol sky"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></span><span class="text"><small>AI</small><b>Terminal AI Assistant</b><span>Run browser tests and repeat ERP tasks from a macOS terminal.</span></span></summary>
+<details><summary><span class="symbol sky"><span class="drawing" aria-hidden="true"><svg viewBox="0 0 260 85" fill="none"><g stroke="#fff" opacity=".24"><path d="M0 0l-22 85"/><path d="M18 0l-22 85"/><path d="M36 0l-22 85"/><path d="M54 0l-22 85"/><path d="M72 0l-22 85"/><path d="M90 0l-22 85"/><path d="M108 0l-22 85"/><path d="M126 0l-22 85"/><path d="M144 0l-22 85"/><path d="M162 0l-22 85"/><path d="M180 0l-22 85"/><path d="M198 0l-22 85"/><path d="M216 0l-22 85"/><path d="M234 0l-22 85"/><path d="M252 0l-22 85"/><path d="M270 0l-22 85"/><path d="M288 0l-22 85"/></g><rect x="81" y="12" width="98" height="62" rx="8" fill="#23284e"/><path d="M82 28h96" stroke="#505582"/><g fill="#b3ccff"><circle cx="91" cy="20" r="2"/><circle cx="98" cy="20" r="2"/><circle cx="105" cy="20" r="2"/></g><path d="M97 39l9 8-9 8m15 0h16" stroke="#a5fbe9" stroke-width="3" fill="none"/><path d="M156 35Q158 47 170 49Q158 51 156 63Q154 51 142 49Q154 47 156 35" fill="#bdadff"/></svg></span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></span><span class="text"><small>AI</small><b>Terminal AI Assistant</b><span>Run browser tests and repeat ERP tasks from a macOS terminal.</span></span></summary>
 <div class="copy"><div class="cover sky"><div class="preview" aria-hidden="true"><div class="caption"><span>●●●</span> assistant.py</div><div>$ test sales workflow</div><div><b>✓ Open quotation</b></div><div><b>✓ Confirm sales order</b></div><div><b>✓ Verify delivery</b></div></div></div><p>Gemini function calls drive Playwright through multi-step workflows. The assistant can reuse a browser session to check ERP screens and collect data across pages.</p><p class="stack">Python · Gemini · Playwright</p></div></details></article>
 </div><div class="archive"><details data-type="ERP"><summary>Supply chain &amp; inventory<span class="kind" aria-hidden="true">ERP</span></summary><p>Track products from purchase receipts through sales and deliveries.</p><p>Shared product records keep purchasing and sales aligned. Partial deliveries leave a backorder, while stock moves trace quantities by location and lot.</p><p class="stack">Python · Inventory · Purchasing</p></details>
 <details data-type="ERP"><summary>HR &amp; payroll<span class="kind" aria-hidden="true">ERP</span></summary><p>Manage employee records, leave requests and payroll approvals.</p><p>HR teams can apply attendance policies and review requests alongside employee records and reports.</p><p class="stack">Odoo HR · Python · QWeb</p></details>
@@ -649,7 +730,7 @@ html:has(#project-view[open]){overflow:hidden}
 <b>Odoo development</b><p>ORM, OWL 2, XML, QWeb, Studio, scheduled actions and access rules</p>
 <b>APIs &amp; integrations</b><p>REST, OAuth 2.0, Google Drive, WhatsApp and IndiaMART</p>
 <b>AI &amp; automation</b><p>Gemini, OpenAI APIs and Playwright</p>
-<b>Tools &amp; platforms</b><p>Git, Linux, macOS and Windows</p><div class="skill-jump" hidden><b style="width:100%">Explore projects by skill</b><button value="Python">Python ↗︎</button><button value="OWL">OWL ↗︎</button><button value="Playwright">Playwright ↗︎</button><button value="OAuth">OAuth ↗︎</button></div></div></div></section></div></main>
+<b>Tools &amp; platforms</b><p>Git, Linux, macOS and Windows</p><div class="skill-jump" hidden><b style="width:100%">Explore projects by skill</b><button value="Python">Python <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="OWL">OWL <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="Playwright">Playwright <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="OAuth">OAuth <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button></div></div></div></section></div></main>
 <footer id="contact"><section><div><small>Contact</small><h2>Let’s build something.</h2><a class="mail" href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com</a></div>
 <div class="links"><a href="https://linkedin.com/in/bhuva-dhruv">LinkedIn<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/Dhruv8758">GitHub<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="tel:+918758448717">Call me</a><a href="#top">Top<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></section></footer>
 <dialog id="project-view" aria-labelledby="project-title"><form method="dialog"><button type="submit" class="close" aria-label="Close project">×</button></form><small>Interactive demo</small><h3 id="project-title"></h3></dialog>
