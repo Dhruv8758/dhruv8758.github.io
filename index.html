@@ -504,6 +504,7 @@ html:has(#project-view[open]){overflow:hidden}
    animation:shineTitle 1.05s ease-out;
   }
  }
+ #about h2.arrive,footer h2.arrive{animation-duration:1.85s;animation-delay:.18s;animation-timing-function:linear}
  .stop:before{transition:background .35s,box-shadow .45s}
  .stop.arrive:before{background:#8059ee;box-shadow:0 0 0 5px #9568ff29}
  @keyframes iconArrival{from{scale:.72;rotate:-14deg}65%{scale:1.08;rotate:4deg}to{scale:1;rotate:0deg}}
@@ -626,6 +627,7 @@ function drawSilk(progress) {
   hero.style.setProperty('--erase',Math.min(1,progress*4.8));
 }
 drawSilk(0);
+let updateLower;
 function paintScroll() {
   frame = 0;
   const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -633,6 +635,7 @@ function paintScroll() {
   const height = hero.offsetHeight;
   const phase = Math.min(1, y / Math.max(1,height));
   const track = timeline.getBoundingClientRect();
+  updateLower?.();
   if (phase !== lastPhase) {
     lastPhase = phase;
     hero.style.setProperty('--phase',phase);
@@ -656,7 +659,7 @@ schedulePaint();
 
 // Animate only after entry so content is readable even if scripts are interrupted.
 if (motion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
-  const observer = new IntersectionObserver(entries => {
+  function reveal(entries, slower = false) {
     let order = 0;
     for (const entry of entries) {
       const el = entry.target;
@@ -673,14 +676,32 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
       const animation = el.animate([
         {opacity:0.35, transform:el.matches('article') && innerWidth >= 741 ? 'none' : row ? 'translateX(-12px)' : compact ? 'translateY(10px)' : 'translateY(18px)'},
         {opacity:1, transform:'none'}
-      ], {duration:row || compact ? 420 : 540, delay:Math.min(order++,4)*48,
+      ], {duration:slower ? 780 : row || compact ? 420 : 540, delay:slower ? 120 + Math.min(order++,5)*80 : Math.min(order++,4)*48,
           easing:'cubic-bezier(.2,.75,.25,1)', fill:'backwards'});
       animation.onfinish = animation.oncancel = () => el.removeEventListener('focusin', cancelEntry);
       function cancelEntry() { animation.cancel(); }
       el.addEventListener('focusin', cancelEntry);
     }
-  }, {threshold:0.04});
-  document.querySelectorAll('h2,article,.archive details,.stop,.panel>b,.panel>p,.skill-jump,footer .mail,footer .links a').forEach(el => observer.observe(el));
+  }
+  const observer = new IntersectionObserver(entries => reveal(entries), {threshold:0.04});
+  document.querySelectorAll('#projects h2,article,.archive details').forEach(el => observer.observe(el));
+
+  // Wait for reading space below each item. Near the page end the footer
+  // cannot travel that far, so reveal it when the last links are in view.
+  const lower = [...document.querySelectorAll('#about h2,.stop,.panel>b,.panel>p,.skill-jump,footer h2,footer .mail,footer .links a')];
+  const links = document.querySelector('footer .links');
+  function revealLower() {
+    const footerReady = links.getBoundingClientRect().bottom <= innerHeight - 8;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    reveal(lower.map(target => {
+      const boundingClientRect = target.getBoundingClientRect();
+      const inView = boundingClientRect.top < innerHeight && boundingClientRect.bottom > 0;
+      const ready = target.closest('footer') && footerReady;
+      const isIntersecting = inView && (ready || atEnd || boundingClientRect.top <= innerHeight * .72);
+      return {target,boundingClientRect,isIntersecting};
+    }), true);
+  }
+  updateLower = revealLower;
 }
 
 const sections = [...document.querySelectorAll('nav a:not(.logo)')];
