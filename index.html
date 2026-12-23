@@ -470,7 +470,7 @@ html:has(#project-view[open]){overflow:hidden}
 }
 
 .hero .ink path,.hero .spark{animation:none}
-.hero .ink path{stroke-dasharray:1;stroke-dashoffset:calc(.31 - var(--draw,1)*.31)}
+.hero .ink path{stroke-dasharray:1;stroke-dashoffset:var(--erase,0);opacity:clamp(0,calc(5 - 5 * var(--erase,0)),1)}
 .silk{position:absolute;right:max(3%,calc(50% - 575px));top:46%;transform:translateY(-50%);width:min(45%,555px);height:min(80%,38vw);mask-image:linear-gradient(90deg,transparent,#000 17% 84%,transparent);pointer-events:none;overflow:visible}
 .night .silk{filter:brightness(1.45)}
 @media(min-width:741px){
@@ -483,7 +483,7 @@ html:has(#project-view[open]){overflow:hidden}
  .intro .buttons{margin-top:21px}
  .silk{width:39%;height:108px;top:89px;right:-4%;transform:translateY(-50%) rotate(-17deg);mask-image:linear-gradient(90deg,transparent 20%,#000 53%);opacity:.8}
 }
-@media(prefers-reduced-motion:reduce){.hero .ink path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.hero .ink path{stroke-dashoffset:0;opacity:1}}
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
 <main><div class="hero"><svg class="silk" aria-hidden="true" viewBox="0 0 600 480" preserveAspectRatio="none" fill="none">
@@ -595,7 +595,7 @@ function drawSilk(progress) {
   strands.forEach((path,i)=>path.setAttribute('d',curve(i/(strands.length-1))));
   pen.setAttribute('d',curve(.48));
   pen.style.strokeDashoffset = .66*(1-p);
-  hero.style.setProperty('--draw',Math.min(1,progress*4));
+  hero.style.setProperty('--erase',Math.min(1,progress*4.8));
 }
 drawSilk(0);
 function paintScroll() {
