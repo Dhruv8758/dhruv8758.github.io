@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" class="night"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dhruv Bhuva | Python &amp; Odoo Developer</title>
 <meta name="description" content="Explore Dhruv Bhuva’s Odoo modules, AI assistants, Python integrations and business automation projects.">
 <link rel="icon" href="favicon.svg?v=2">
-<script>try{if(localStorage.getItem('db-theme')==='dark')document.documentElement.classList.add('night')}catch{}</script>
 <style>*{box-sizing:border-box}
 :root{--ink:#151933;--muted:#535b74;--blue:#5042cf;--line:#dfe2ef}
 body{margin:0;color:var(--ink);font:16px/1.6 system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -679,7 +678,7 @@ footer .mail{font-weight:550}
   intro.addEventListener('click',finish);
   setTimeout(finish,3000);
 })();
-</script><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
+</script><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Use light mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
 <main><div class="hero"><svg class="silk" aria-hidden="true" viewBox="0 0 600 480" preserveAspectRatio="none" fill="none">
 <defs><linearGradient id="thread" x1="0" x2="1"><stop stop-color="#7044fc" stop-opacity="0"/><stop offset=".32" stop-color="#633df4"/><stop offset=".62" stop-color="#a04bf6"/><stop offset=".84" stop-color="#f473a9"/><stop offset="1" stop-color="#ff925c"/></linearGradient></defs>
 <g stroke="url(#thread)" stroke-width="1.25" opacity=".68"></g>
@@ -915,8 +914,7 @@ function syncTheme(){
 }
 syncTheme();
 themeButton.onclick=()=>{
-  const night=root.classList.toggle('night');
-  try{localStorage.setItem('db-theme',night?'dark':'light')}catch{}
+  root.classList.toggle('night');
   syncTheme();
 };
 
