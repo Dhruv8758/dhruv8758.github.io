@@ -449,30 +449,6 @@ footer .links a:hover{color:var(--blue)}
 #project-view a{display:inline-block;margin-top:15px;color:var(--blue)}
 html:has(#project-view[open]){overflow:hidden}
 .intro strong span{display:inline-block}
-@media (prefers-reduced-motion:no-preference) {
-  .intro h1,.intro strong span,.intro p,.intro .buttons{
-    animation:arrive .62s cubic-bezier(.19,1,.28,1) backwards;
-  }
-  .intro .signature{animation:arrive .65s .10s cubic-bezier(.19,1,.28,1) backwards}
-  .intro .ink path{animation-delay:.32s}
-  .intro .spark{animation-delay:1s}
-  .intro strong span{animation-delay:.27s}
-  .intro strong span:nth-child(2){animation-delay:.39s}
-  .intro strong span:nth-child(3){animation-delay:.51s}
-  .intro p{animation-delay:.57s}
-  .intro .buttons{animation-delay:.68s}
-  .intro .buttons:focus-within{animation:none}
-  .hero:before{animation:soft-light 3.6s ease-in-out}
-  @keyframes arrive{
-    from{opacity:0;transform:translateY(12px)}
-    to{opacity:1;transform:none}
-  }
-  @keyframes soft-light{
-    0%,100%{transform:none}
-    45%{transform:translateX(-34%) scale(1.5)}
-  }
-}
-/* Scroll motion composes with the one-time entrance without affecting layout. */
 @media(prefers-reduced-motion:no-preference){
   .hero{--travel:0px;--phase:0}
   .hero .intro h1{translate:0 calc(var(--travel)*-.32);transform-origin:left center;scale:calc(1 - var(--phase)*.13)}
@@ -492,72 +468,74 @@ html:has(#project-view[open]){overflow:hidden}
   }
   .night .light-trail{background:radial-gradient(ellipse at 50% 100%,#8650ff70,transparent 68%)}
 }
-.journey{--accent:#6741dc;--rail:#bab0df;--tile:54px;position:absolute;top:50%;right:0;transform:translateY(-50%);width:40%;max-width:440px;border-radius:24px;padding:24px;background:linear-gradient(135deg,#ffffffed,#faf7ffd6);border:1px solid #fff;box-shadow:0 20px 55px #4336aa1f,inset 0 1px 2px white;isolation:isolate}
-.journey:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse 42% 72% at var(--spot,17%) 48%,#a789ff40,transparent)}
-.journey-top,.journey-result{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.journey-top{font-size:13px;letter-spacing:.07em;font-weight:700;text-transform:uppercase}
-.journey-top span{color:var(--muted);font:12px monospace;letter-spacing:0}
-.route{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin:28px 0 23px}
-.track{position:absolute;top:calc(var(--tile)/2);height:2px;left:16.666%;right:16.666%;background:var(--rail);pointer-events:none}
-.track:before{content:"";position:absolute;inset:0;transform:scaleX(var(--distance,0));transform-origin:left;background:linear-gradient(90deg,#7b51fa,#db769a,#13af95)}
-.track:after{content:"";position:absolute;top:-3px;left:var(--dot,0%);width:8px;height:8px;translate:-50% 0;background:#fff;border-radius:50%;box-shadow:0 0 0 3px #9469fc,0 0 14px #9355ff}
-.journey .stage,.night .journey .stage{display:flex;align-items:center;flex-direction:column;background:none;border:0;padding:0;gap:10px;font-size:15px;color:var(--muted);overflow:visible;box-shadow:none}
-.stage svg{width:var(--tile);height:var(--tile);padding:13px;background:#faf9ff;border:1px solid #dcd5f7;border-radius:16px;color:#6853b7;box-shadow:0 6px 12px #4e329515}
-.stage:nth-of-type(2){--tone:#c04c26;--end:#f29055}
-.stage:last-child{--tone:#05746f;--end:#19bc98}
-.journey .stage[aria-pressed=true]{color:var(--ink)}
-.journey .stage[aria-pressed=true] svg{color:white;border-color:#ffffff60;background:linear-gradient(140deg,var(--tone,#5330cc),var(--end,#ad79ff));box-shadow:0 0 0 5px #967ae32b,0 8px 22px #6741dc33}
-.journey-result{border-top:1px solid var(--line);padding-top:16px}
-.journey output{font-size:15px;font-weight:650;line-height:1.5}
-.journey output span{display:block;min-height:3em;font-size:13px;font-weight:450;color:var(--muted)}
-.journey button.next,.night .journey button.next{padding:10px 15px;background:#6245d4;color:white;border:0;flex:none}
-.night .journey{background:linear-gradient(125deg,#2c274aee,#19192eef);border-color:#ffffff29;box-shadow:0 18px 48px #10082147;--rail:#645c89}
-.night .stage svg{background:#342e55;color:#ddd6ff;border-color:#514873}
-.night .journey .stage[aria-pressed=true]{color:white}
+/* A fan of project prints on wide screens and a filmstrip on phones. */
+.hero{--spread:0;--slide:0px}
+.hero .ink path,.hero .spark{animation:none}
+.hero .ink path{stroke-dashoffset:calc(var(--spread)*.82)}
+.prints{position:absolute;width:41%;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
+.reel{display:grid;place-items:center}
+.print{grid-area:1/1;width:46%;padding:9px 9px 14px;border-radius:16px;background:#fff;color:#171731;border:1px solid #fff;box-shadow:0 16px 30px #201a5626,0 2px 5px #1d175410;transform-origin:center 80%}
+.print b,.print span{display:block;margin:10px 5px 0;font-size:clamp(14px,1.3vw,18px);letter-spacing:-.035em;white-space:nowrap}
+.print span{font:500 11px/1.2 monospace;letter-spacing:0;margin-top:4px;color:#554f70}
+.print .artwork{border-radius:10px;display:grid;place-items:center;aspect-ratio:1.1;position:relative;overflow:hidden;isolation:isolate}
+.artwork:after{content:'';position:absolute;inset:-12%;background:repeating-radial-gradient(ellipse at 0 100%,transparent 0 8px,#fff7 9px 10px);z-index:-1}
+.print svg{width:43%;height:auto;box-sizing:border-box;padding:9%;background:#fffffff0;border-radius:26%;box-shadow:0 8px 18px #33276c25}
+.print:first-child{transform:translate(calc(-42% - var(--spread)*23%),calc(-8% - var(--spread)*22%)) rotate(calc(-13deg - var(--spread)*8deg))}
+.print:nth-child(2){transform:translate(calc(42% + var(--spread)*23%),calc(-6% + var(--spread)*22%)) rotate(calc(13deg + var(--spread)*8deg))}
+.print:nth-child(3){transform:translateY(calc(16% - var(--spread)*16%)) rotate(calc(-3deg + var(--spread)*6deg))}
+.print:nth-child(n+4){display:none}
+.night .print{background:#262440;border-color:#514c75;color:#fff;box-shadow:0 16px 32px #09061e55}
+.night .print span{color:#ccc4ed}
+.print svg{color:#242048}
 @media(min-width:741px){
- .hero .intro{position:static;max-width:58%}
+ .hero .intro{max-width:56%}
  .intro p{max-width:min(45ch,95%)}
 }
-@media(max-width:940px){
- .journey{padding:16px 10px;--tile:43px}
- .stage svg{padding:10px;border-radius:13px}
- .journey output,.journey .stage,.night .journey .stage{font-size:13px}
- .journey output span,.journey-top,.journey-top span{font-size:11px}
- .journey button.next,.night .journey button.next{font-size:12px;padding:9px 11px}
+@media(min-width:741px) and (max-width:940px){
+ .print{padding:6px 6px 10px}
+ .print b{font-size:12px}
+ .print span{font-size:10px}
 }
 @media(max-width:740px){
- .journey{position:relative;top:auto;transform:none;width:100%;margin-top:17px;padding:12px 10px 8px;border-radius:18px;--tile:36px}
- .journey-top{display:none}
- .stage svg{padding:7px;border-radius:11px}
- .journey .stage,.night .journey .stage{gap:6px}
- .route{margin:3px 0 8px}
- .journey-result{padding:6px 3px 0}
- .journey output span{display:none}
- .journey button.next,.night .journey button.next{padding:8px 12px}
- .intro .buttons{margin-top:17px}
+ .hero section{padding:32px 0 18px}
  .intro p{max-width:100%}
- .hero section{padding:30px 0 26px}
+ .intro .buttons{margin-top:21px}
+ .prints{position:relative;width:100vw;margin:12px 0 0 -5.5vw;top:auto;transform:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+ .reel{display:flex;width:max-content;gap:10px;padding:12px 0 14px;transform:translate3d(calc(5.5vw - var(--slide)),0,0)}
+ .reel .print:nth-child(n){transform:none;display:grid;grid-template-columns:36px auto;column-gap:9px;align-items:center;width:auto;padding:8px 13px 8px 8px;border-radius:13px;box-shadow:0 5px 13px #26235512}
+ .print .artwork{grid-row:1/3;aspect-ratio:1}
+ .print svg{width:72%;background:none;box-shadow:none}
+ .print b,.print span{margin:0;font-size:13px}
+ .print span{font-size:10px}
 }
-@media(prefers-reduced-motion:no-preference){
- .track:before,.track:after{transition:transform .55s ease,left .55s ease}
- .stage svg{transition:transform .35s ease}
- .stage[aria-pressed=true] svg{transform:translateY(-3px)}
- .stage:hover svg{transform:translateY(-4px)}
- .journey{animation:arrive-flow .55s .3s backwards}
- @keyframes arrive-flow{from{opacity:0;translate:0 10px}}
+@media(min-width:741px){
+ .reel .print{width:40%}
+ .print:nth-child(-n+2){display:flex;flex-direction:column}
+ .print:nth-child(-n+2) .artwork{order:1;margin-top:10px}
+ .print:nth-child(-n+2) b{margin-top:3px}
+ .print:first-child{transform:translate(calc(-56% - var(--spread)*18%),calc(-16% + var(--spread)*32%)) rotate(calc(-12deg - var(--spread)*9deg))}
+ .print:nth-child(2){transform:translate(calc(56% + var(--spread)*18%),calc(-16% + var(--spread)*32%)) rotate(calc(12deg + var(--spread)*9deg))}
+ .print:nth-child(3){transform:translateY(calc(24% - var(--spread)*15%)) rotate(calc(-3deg + var(--spread)*6deg))}
+ .print:first-child svg{translate:-30% 0}
+ .print:nth-child(2) svg{translate:30% 0}
+ .print:nth-child(2) b,.print:nth-child(2) span{text-align:right}
 }
+@media(prefers-reduced-motion:reduce){.hero{--spread:0!important;--slide:0px!important}}
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
 <main><div class="hero"><div class="light-trail" aria-hidden="true"></div><section>
 <div class="intro"><small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ahmedabad, India</small>
 <h1>Dhruv <span class="signature">Bhuva<svg aria-hidden="true" viewBox="0 0 240 28" class="ink"><defs><linearGradient id="brush"><stop stop-color="#5838ea"/><stop offset=".58" stop-color="#a553ef"/><stop offset="1" stop-color="#fa8265"/></linearGradient></defs><path pathLength="1" d="M5 21Q94 -3 226 9Q135 11 68 24" fill="none" stroke="url(#brush)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#8750e3" d="M18 9Q19 26 35 27Q19 28 18 45Q17 28 1 27Q17 26 18 9"/><path fill="#fc895f" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg></span></h1><strong><span>Python</span> <span>&amp; Odoo</span> <span>Developer</span></strong>
 <p>I build Odoo apps and AI assistants that connect sales, inventory and delivery.</p>
-<div hidden class="journey" role="group" aria-label="Sample ERP workflow">
-<div class="journey-top">Sales workflow <span>SAMPLE</span></div>
-<div class="route"><div class="track" aria-hidden="true"></div><button class="stage" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 9l2 2 4-5"/></svg>Lead</button><button class="stage" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h4"/></svg>Order</button><button class="stage" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h13v12H8m7-9h4l3 5v4h-1M8 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m13 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg>Delivery</button></div>
-<div class="journey-result"><output aria-live="polite">Lead · 40 m of cotton<span>CRM records a fabric request.</span></output><button type="button" class="next">Next →</button></div></div>
 <div class="buttons"><a class="btn" href="#projects">View projects<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="btn" href="assets/resume/Dhruv_Bhuva_Resume.pdf?v=650445f" download="Dhruv_CV.pdf">Download CV<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
-</section></div>
+<div class="prints" aria-hidden="true"><div class="reel"><div class="print"><div class="artwork mint"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM3 7V4h7l2 2h8v3"/></svg></div><b>Drive Sync</b><span>OAuth · API</span></div>
+<div class="print"><div class="artwork peach"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div><b>Fabric ERP</b><span>OWL · SQL</span></div>
+<div class="print"><div class="artwork iris"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg></div><b>CRM Copilot</b><span>Odoo · AI</span></div>
+<div class="print"><div class="artwork sky"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></div><b>Terminal AI</b><span>Playwright</span></div>
+<div class="print"><div class="artwork mint"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM3 7V4h7l2 2h8v3"/></svg></div><b>Drive Sync</b><span>OAuth · API</span></div>
+<div class="print"><div class="artwork peach"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div><b>Fabric ERP</b><span>OWL · SQL</span></div>
+<div class="print"><div class="artwork iris"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg></div><b>CRM Copilot</b><span>Odoo · AI</span></div>
+</div></div></section></div>
 <section id="projects"><small>Portfolio</small><h2>My projects</h2>
 <div id="finder"><label><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search projects by name or skill" placeholder="Search projects or skills"></label><output aria-live="polite"></output></div>
 <div id="filters" role="group" aria-label="Filter projects"><button value="All" aria-pressed="true">All 16</button><button value="ERP" aria-pressed="false">ERP</button><button value="AI" aria-pressed="false">AI</button><button value="Integrations" aria-pressed="false">Integrations</button><button value="Automation" aria-pressed="false">Automation</button><button value="Web" aria-pressed="false">Web</button></div>
@@ -654,6 +632,8 @@ function paintScroll() {
   if (phase !== lastPhase) {
     lastPhase = phase;
     hero.style.setProperty('--phase',phase);
+    hero.style.setProperty('--spread',Math.min(1,phase*1.85));
+    hero.style.setProperty('--slide',Math.min(y,height)*1.14+'px');
 
     hero.style.setProperty('--travel',Math.min(y,height)+'px');
     hero.style.setProperty('--light',Math.sin(Math.PI*phase));
@@ -720,7 +700,7 @@ for (const surface of document.querySelectorAll('.hero,.cover,footer')) {
 }
 document.addEventListener('pointerdown', e => {
   const target = e.target.closest('.btn,button');
-  if (!target || target.matches('.close,.stage,.next') || !motion.matches) return;
+  if (!target || target.matches('.close') || !motion.matches) return;
   const rect = target.getBoundingClientRect();
   const wave = document.createElement('span');
   const r = Math.hypot(rect.width,rect.height);
@@ -841,40 +821,4 @@ document.querySelectorAll('.grid article summary').forEach(summary=>{
     viewer.scrollTop=0;
   });
 });
-// A local, illustrative textile order. Manual selection ends the short autoplay.
-const journey=document.querySelector('.journey');
-journey.hidden=false;
-const stages=[...journey.querySelectorAll('.stage')];
-const nextStage=journey.querySelector('.next');
-const messages=[
- ['Lead · 40 m of cotton','CRM records a fabric request.'],
- ['Order · ₹6,000','40 metres at ₹150 per metre.'],
- ['Delivered · 40 m','Inventory updated after dispatch.']
-];
-let current=0;
-let timer;
-function showStage(n){
-  current=n;
-  stages.forEach((button,i)=>button.setAttribute('aria-pressed',i===n));
-  journey.style.setProperty('--distance',n/2);
-  journey.style.setProperty('--dot',n*50+'%');
-  journey.style.setProperty('--spot',((n+.5)/3)*100+'%');
-  const output=journey.querySelector('output');
-  const note=document.createElement('span');
-  note.textContent=messages[n][1];
-  output.replaceChildren(messages[n][0],note);
-  nextStage.textContent=['Next →','Next →','Replay ↻'][n];
-}
-function stopTour(){clearTimeout(timer)}
-function advance(){
-  if (!motion.matches || current===2 || document.hidden) return;
-  showStage(current+1);
-  if(current<2)timer=setTimeout(advance,1600);
-}
-journey.addEventListener('pointerdown',stopTour);
-journey.addEventListener('focusin',stopTour);
-motion.addEventListener('change',stopTour);
-stages.forEach((button,i)=>button.onclick=()=>{stopTour();showStage(i)});
-nextStage.onclick=()=>{stopTour();showStage((current+1)%3);if(current===0 && motion.matches)timer=setTimeout(advance,1600)};
-if(motion.matches)timer=setTimeout(advance,2050);
 </script></body></html>
