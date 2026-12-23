@@ -396,7 +396,7 @@ footer .links a:hover{color:var(--blue)}
   #about section{padding:48px 0 38px}
   .columns{align-items:stretch;gap:20px}
   .columns .panel{padding:clamp(20px,2.3vw,32px);border-radius:18px;border-color:var(--line);height:auto}
-  .columns .panel:first-child:before{content:'Career & education';display:block;font-size:23px;line-height:1.15;font-weight:700;letter-spacing:-.04em;margin-bottom:22px}
+
   .timeline{padding-left:25px}
   .timeline .stop h3{font-size:21px}
   .timeline .stop p,.columns .panel:last-child>p{font-size:15px;line-height:1.55}
@@ -612,7 +612,7 @@ footer .mail{font-weight:550}
  .columns{gap:14px}
  #about section{padding:34px 0 26px}
  .columns .panel{padding:19px;border-radius:17px}
- .columns .panel:first-child:before{content:"Career & education";display:block;font-size:20px;font-weight:700;letter-spacing:-.04em;margin-bottom:15px}
+
  .columns .panel h3{font-size:20px}
  .columns .panel p{font-size:14px}
  .columns .panel b{font-size:15px}
@@ -629,6 +629,44 @@ footer .mail{font-weight:550}
 }
 .skill-jump button svg{vertical-align:middle}
 @media(max-width:740px){.columns .panel .skill-jump button{font-size:12px;padding:8px 7px}.skill-jump{gap:5px}}
+/* About: keep the reading order identical at every width. */
+#about .columns{align-items:stretch;gap:16px}
+#about .panel{min-width:0;height:auto;padding:clamp(18px,2vw,26px);border-radius:20px}
+#about .panel h3{display:flex;align-items:center;gap:11px;margin:0 0 17px;font-size:clamp(20px,2vw,23px);letter-spacing:-.04em}
+#about h3 svg{box-sizing:content-box;width:21px;height:21px;padding:9px;border-radius:12px;color:#583fc2;background:#e8e3ff}
+#about .education h3 svg{color:#127567;background:#cef5e9}
+#about .tools h3 svg{color:#2758ae;background:#dceaff}
+#about time{font-size:13px;font-weight:550;color:var(--blue)}
+#about .job h4{margin:0 0 4px;font-size:20px;letter-spacing:-.025em}
+#about .job b,#about .stop b{font-size:15px;margin:2px 0 0}
+#about .panel p{margin:3px 0 0;font-size:14px;line-height:1.55}
+#about .job p:last-child{margin-top:11px}
+#about .timeline{padding-left:25px}
+#about .timeline:before,#about .timeline:after{bottom:12px}
+#about .timeline .stop:last-child{padding-bottom:0}
+#about .tools{container-type:inline-size;display:flex;flex-direction:column;gap:15px}
+#about .tools h3{margin:0}
+#about .group h4{font-size:14px;line-height:1.4;margin:0 0 7px}
+#about ul{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+#about li{font-size:13px;padding:3px 9px;line-height:1.5;border-radius:7px;background:#f4f5fc;color:#434966}
+.night #about li{background:#2d2c46;color:#e0dff4}
+#about .skill-jump{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+#about .skill-jump b{font-size:14px;margin:0 0 4px}
+@container (max-width:370px){#about .skill-jump:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:7px}#about .skill-jump b{grid-column:1/-1}#about .skill-jump button{min-height:38px}}
+@media(min-width:741px){
+ #about .tools{grid-column:2;grid-row:1 / span 2}
+ #about .work{grid-column:1;grid-row:1}
+ #about .education{grid-column:1;grid-row:2}
+ #about .job time{float:right;line-height:30px}
+}
+@media(max-width:940px){#about .job time{float:none;line-height:1.5}}
+@media(max-width:740px){
+ #about .columns{grid-template-columns:minmax(0,1fr);gap:13px}
+ #about .panel h3{margin-bottom:12px}
+ #about .tools h3{margin-bottom:0}
+ #about .tools{gap:14px}
+ #about li{padding:3px 8px;font-size:12px}
+}
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><div id="welcome" aria-hidden="true">
 <svg class="nightfield" aria-hidden="true" fill="#eee4ff"><circle cx="81%" cy="14%" r="0.5" opacity=".7"/><circle cx="35%" cy="31%" r="0.7" opacity=".3"/><circle cx="94%" cy="13%" r="0.5" opacity=".6"/><circle cx="54%" cy="4%" r="0.5" opacity=".2"/><circle cx="27%" cy="29%" r="0.5" opacity=".6"/><circle cx="25%" cy="91%" r="1.3" opacity=".3"/><circle cx="57%" cy="75%" r="1" opacity=".8"/><circle cx="0%" cy="97%" r="0.7" opacity=".7"/><circle cx="54%" cy="43%" r="1" opacity=".3"/><circle cx="27%" cy="97%" r="1" opacity=".2"/><circle cx="11%" cy="48%" r="0.5" opacity=".4"/><circle cx="44%" cy="77%" r="1" opacity=".8"/><circle cx="5%" cy="93%" r="1.3" opacity=".6"/><circle cx="15%" cy="48%" r="0.5" opacity=".6"/><circle cx="37%" cy="80%" r="1" opacity=".6"/><circle cx="24%" cy="90%" r="0.5" opacity=".2"/><circle cx="84%" cy="29%" r="1" opacity=".2"/><circle cx="29%" cy="12%" r="1.3" opacity=".4"/><circle cx="58%" cy="81%" r="1" opacity=".3"/><circle cx="47%" cy="45%" r="0.7" opacity=".7"/><circle cx="34%" cy="89%" r="0.5" opacity=".6"/><circle cx="81%" cy="21%" r="0.7" opacity=".3"/><circle cx="59%" cy="48%" r="1" opacity=".7"/><circle cx="88%" cy="71%" r="0.7" opacity=".7"/><circle cx="41%" cy="98%" r="0.5" opacity=".3"/><circle cx="4%" cy="40%" r="1.3" opacity=".4"/><circle cx="8%" cy="27%" r="1" opacity=".3"/><circle cx="83%" cy="63%" r="1.3" opacity=".7"/><circle cx="58%" cy="18%" r="1" opacity=".3"/><circle cx="31%" cy="95%" r="1" opacity=".7"/><circle cx="74%" cy="54%" r="1.3" opacity=".4"/><circle cx="28%" cy="17%" r="1.3" opacity=".2"/><circle cx="96%" cy="6%" r="0.5" opacity=".3"/><circle cx="80%" cy="20%" r="1.3" opacity=".6"/><circle cx="8%" cy="49%" r="1.3" opacity=".6"/><circle cx="59%" cy="67%" r="1" opacity=".6"/><circle cx="1%" cy="87%" r="0.5" opacity=".7"/><circle cx="68%" cy="96%" r="1" opacity=".8"/><circle cx="82%" cy="43%" r="0.5" opacity=".4"/><circle cx="55%" cy="20%" r="1.3" opacity=".2"/><circle cx="92%" cy="92%" r="1" opacity=".6"/><circle cx="97%" cy="22%" r="0.5" opacity=".8"/><circle cx="80%" cy="38%" r="0.7" opacity=".3"/><circle cx="47%" cy="97%" r="0.7" opacity=".6"/><circle cx="99%" cy="67%" r="0.5" opacity=".6"/><circle cx="41%" cy="62%" r="0.5" opacity=".2"/><circle cx="46%" cy="39%" r="0.7" opacity=".2"/><circle cx="30%" cy="72%" r="0.5" opacity=".2"/><circle cx="93%" cy="62%" r="0.5" opacity=".8"/><circle cx="68%" cy="98%" r="0.7" opacity=".3"/><circle cx="84%" cy="60%" r="0.7" opacity=".4"/><circle cx="67%" cy="77%" r="1.3" opacity=".3"/><circle cx="69%" cy="96%" r="0.7" opacity=".7"/><circle cx="39%" cy="51%" r="1" opacity=".5"/><circle cx="66%" cy="57%" r="0.5" opacity=".3"/><circle cx="28%" cy="8%" r="1" opacity=".2"/><circle cx="75%" cy="70%" r="0.7" opacity=".6"/><circle cx="28%" cy="0%" r="0.5" opacity=".7"/><circle cx="80%" cy="7%" r="0.7" opacity=".2"/><circle cx="4%" cy="42%" r="0.5" opacity=".6"/><circle cx="30%" cy="35%" r="1.3" opacity=".3"/><circle cx="69%" cy="16%" r="1.3" opacity=".3"/><circle cx="60%" cy="52%" r="0.7" opacity=".2"/><circle cx="12%" cy="84%" r="1.3" opacity=".4"/><circle cx="54%" cy="52%" r="1.3" opacity=".8"/><circle cx="93%" cy="6%" r="0.5" opacity=".2"/><circle cx="51%" cy="93%" r="1" opacity=".8"/><circle cx="13%" cy="31%" r="0.7" opacity=".3"/><circle cx="68%" cy="57%" r="0.7" opacity=".5"/><circle cx="23%" cy="35%" r="1.3" opacity=".3"/><circle cx="9%" cy="56%" r="0.5" opacity=".2"/><circle cx="83%" cy="69%" r="0.5" opacity=".2"/><circle cx="96%" cy="30%" r="0.7" opacity=".5"/><circle cx="62%" cy="61%" r="0.7" opacity=".8"/><circle cx="51%" cy="7%" r="0.7" opacity=".5"/><circle cx="0%" cy="49%" r="1" opacity=".8"/><circle cx="58%" cy="36%" r="1.3" opacity=".7"/><circle cx="93%" cy="71%" r="1.3" opacity=".3"/><circle cx="24%" cy="37%" r="0.7" opacity=".2"/><circle cx="74%" cy="94%" r="0.5" opacity=".7"/><circle cx="40%" cy="7%" r="0.5" opacity=".6"/><circle cx="61%" cy="64%" r="0.7" opacity=".2"/><circle cx="65%" cy="10%" r="0.7" opacity=".2"/><circle cx="76%" cy="8%" r="0.7" opacity=".5"/><circle cx="15%" cy="72%" r="0.7" opacity=".6"/><circle cx="76%" cy="5%" r="0.5" opacity=".5"/><circle cx="84%" cy="74%" r="1" opacity=".4"/><circle cx="26%" cy="85%" r="1" opacity=".3"/><circle cx="33%" cy="50%" r="0.7" opacity=".7"/><circle cx="82%" cy="38%" r="1.3" opacity=".4"/><circle cx="96%" cy="9%" r="0.5" opacity=".5"/><circle cx="79%" cy="72%" r="0.5" opacity=".2"/><circle cx="68%" cy="27%" r="1" opacity=".3"/><circle cx="44%" cy="8%" r="0.7" opacity=".4"/><circle cx="36%" cy="20%" r="1.3" opacity=".8"/><circle cx="69%" cy="90%" r="1" opacity=".6"/><circle cx="83%" cy="67%" r="0.5" opacity=".7"/><circle cx="70%" cy="38%" r="0.5" opacity=".3"/><circle cx="33%" cy="14%" r="0.5" opacity=".7"/><circle cx="70%" cy="19%" r="1" opacity=".4"/><circle cx="77%" cy="26%" r="1" opacity=".3"/><circle cx="87%" cy="81%" r="1" opacity=".6"/><circle cx="62%" cy="32%" r="0.5" opacity=".2"/><circle cx="81%" cy="54%" r="1" opacity=".2"/><circle cx="0%" cy="42%" r="0.7" opacity=".7"/><circle cx="33%" cy="20%" r="1.3" opacity=".6"/><circle cx="90%" cy="54%" r="0.5" opacity=".2"/><circle cx="9%" cy="88%" r="0.7" opacity=".6"/></svg><div class="invitation"><svg class="starsign" aria-hidden="true" viewBox="0 0 200 100"><g color="#b2a1ff"><path class="trace" pathLength="1" d="M87 50 70 18 45 10 16 10 16 90 45 90 70 82 87 50" stroke="currentColor"/><g class="nodes" fill="white"><circle cx="87" cy="50" r="2.6"/><circle cx="70" cy="18" r="2.6"/><circle cx="45" cy="10" r="2.6"/><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="90" r="2.6"/><circle cx="45" cy="90" r="2.6"/><circle cx="70" cy="82" r="2.6"/><circle cx="87" cy="50" r="2.6"/></g><path class="comet" style="offset-path:path('M87 50 70 18 45 10 16 10 16 90 45 90 70 82 87 50')" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12" fill="white"/></g><g color="#ffa9d6"><path class="trace" pathLength="1" d="M167 50 110 50 110 10 156 10 180 23 180 39 167 50 185 62 185 78 165 90 110 90 110 50" stroke="currentColor"/><g class="nodes" fill="white"><circle cx="167" cy="50" r="2.6"/><circle cx="110" cy="50" r="2.6"/><circle cx="110" cy="10" r="2.6"/><circle cx="156" cy="10" r="2.6"/><circle cx="180" cy="23" r="2.6"/><circle cx="180" cy="39" r="2.6"/><circle cx="167" cy="50" r="2.6"/><circle cx="185" cy="62" r="2.6"/><circle cx="185" cy="78" r="2.6"/><circle cx="165" cy="90" r="2.6"/><circle cx="110" cy="90" r="2.6"/><circle cx="110" cy="50" r="2.6"/></g><path class="comet" style="offset-path:path('M167 50 110 50 110 10 156 10 180 23 180 39 167 50 185 62 185 78 165 90 110 90 110 50')" d="M0 -12Q1 -1 11 0Q1 1 0 12Q-1 1 -11 0Q-1 -1 0 -12" fill="white"/></g></svg>
@@ -717,19 +755,17 @@ footer .mail{font-weight:550}
 <details data-type="Automation"><summary>Telegram welcome bot<span class="kind" aria-hidden="true">Automation</span></summary><p>Welcome new members when they join a Telegram group.</p><p>A Python bot handles member arrivals. The repository includes separate startup and test scripts.</p><p class="stack">Python · Telegram</p><a href="https://github.com/Dhruv8758/telegram-welcome-bot">View repository ↗︎</a></details>
 <details data-type="Web"><summary>Scrape Genie<span class="kind" aria-hidden="true">Web</span></summary><p>A second-hand marketplace for buyers and sellers.</p><p>The project explores how people can list used goods for resale and find affordable items to reuse.</p><p class="stack">React · TypeScript · Vite</p><a href="https://github.com/Dhruv8758/thrift-harmony-trade">View repository ↗︎</a></details>
 </div></section>
-<div id="about"><section><small>About me</small><h2>Experience &amp; skills</h2>
-<div class="columns"><div class="panel">
+<div id="about"><section><small>About me</small><h2>My background</h2>
+<div class="columns">
+<div class="panel work"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12q9 4 18 0M12 12v3"/></svg>Experience</h3>
+<div class="job"><time>June 2025 – Present</time><h4>Odoo Developer</h4>
+<b>Sevencore Techstack Pvt. Ltd.</b><p>Ahmedabad, India</p>
+<p>I build custom Odoo modules, dashboards and API integrations. I work with functional teams from workflow review through deployment, including database migrations and performance tuning.</p></div></div>
+<div class="panel education"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></svg>Education</h3>
 <div class="timeline">
-<div class="stop"><time>June 2025 – Present</time><h3>Odoo Developer</h3><b>Sevencore Techstack Pvt. Ltd.</b><p>Ahmedabad, India</p>
-<p>I work with functional teams from the first workflow review through deployment. My work includes custom modules, dashboards, API integrations, database migrations and performance tuning.</p></div>
 <div class="stop"><time>2022 – 2025</time><b>BE in Information Technology</b><p>Gandhinagar Institute of Technology</p></div>
 <div class="stop"><time>2019 – 2022</time><b>Diploma in Information Technology</b><p>Maharaja Sayajirao University of Baroda</p></div></div></div>
-<div class="panel"><h3>Technical skills</h3>
-<b>Languages &amp; databases</b><p>Python, JavaScript, PostgreSQL and MySQL</p>
-<b>Odoo development</b><p>ORM, OWL 2, XML, QWeb, Studio, scheduled actions and access rules</p>
-<b>APIs &amp; integrations</b><p>REST, OAuth 2.0, Google Drive, WhatsApp and IndiaMART</p>
-<b>AI &amp; automation</b><p>Gemini, OpenAI APIs and Playwright</p>
-<b>Tools &amp; platforms</b><p>Git, Linux, macOS and Windows</p><div class="skill-jump" hidden><b style="width:100%">Explore projects by skill</b><button value="Python">Python <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="OWL">OWL <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="Playwright">Playwright <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="OAuth">OAuth <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button></div></div></div></section></div></main>
+<div class="panel tools"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Technical skills</h3><div class="group"><h4>Languages &amp; databases</h4><ul><li>Python</li><li>JavaScript</li><li>PostgreSQL</li><li>MySQL</li></ul></div><div class="group"><h4>Odoo development</h4><ul><li>ORM</li><li>OWL 2</li><li>XML</li><li>QWeb</li><li>Studio</li><li>scheduled actions</li><li>access rules</li></ul></div><div class="group"><h4>APIs &amp; integrations</h4><ul><li>REST</li><li>OAuth 2.0</li><li>Google Drive</li><li>WhatsApp</li><li>IndiaMART</li></ul></div><div class="group"><h4>AI &amp; automation</h4><ul><li>Gemini</li><li>OpenAI APIs</li><li>Playwright</li></ul></div><div class="group"><h4>Tools &amp; platforms</h4><ul><li>Git</li><li>Linux</li><li>macOS</li><li>Windows</li></ul></div><div class="skill-jump" hidden><b style="width:100%">Explore projects by skill</b><button value="Python">Python <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="OWL">OWL <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="Playwright">Playwright <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button><button value="OAuth">OAuth <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10L10 2M3 2H10V9"/></svg></button></div></div></div></section></div></main>
 <footer id="contact"><section><div><small>Contact</small><h2>Let’s build something.</h2><a class="mail" href="mailto:dhruvbhuvbhuva942@gmail.com">dhruvbhuvbhuva942@gmail.com</a></div>
 <div class="links"><a href="https://linkedin.com/in/bhuva-dhruv">LinkedIn<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="https://github.com/Dhruv8758">GitHub<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a href="tel:+918758448717">Call me</a><a href="#top">Top<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></div></section></footer>
 <dialog id="project-view" aria-labelledby="project-title"><form method="dialog"><button type="submit" class="close" aria-label="Close project">×</button></form><small>Interactive demo</small><h3 id="project-title"></h3></dialog>
@@ -852,7 +888,7 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
 
   // Wait for reading space below each item. Near the page end the footer
   // cannot travel that far, so reveal it when the last links are in view.
-  const lower = [...document.querySelectorAll('#about h2,.stop,.panel>b,.panel>p,.skill-jump,footer h2,footer .mail,footer .links a')];
+  const lower = [...document.querySelectorAll('#about h2,.stop,.job,.group,.skill-jump,footer h2,footer .mail,footer .links a')];
   const links = document.querySelector('footer .links');
   function revealLower() {
     const footerReady = links.getBoundingClientRect().bottom <= innerHeight - 8;
