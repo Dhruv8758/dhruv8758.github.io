@@ -471,17 +471,17 @@ html:has(#project-view[open]){overflow:hidden}
 
 .hero .ink path,.hero .spark{animation:none}
 .hero .ink path{stroke-dasharray:1;stroke-dashoffset:calc(.31 - var(--draw,1)*.31)}
-.silk{position:absolute;right:0;bottom:0;width:52%;height:100%;pointer-events:none;overflow:visible}
+.silk{position:absolute;right:max(3%,calc(50% - 575px));top:46%;transform:translateY(-50%);width:min(45%,555px);height:min(80%,38vw);mask-image:linear-gradient(90deg,transparent,#000 17% 84%,transparent);pointer-events:none;overflow:visible}
 .night .silk{filter:brightness(1.45)}
 @media(min-width:741px){
  .hero .intro{max-width:56%}
  .intro p{max-width:min(45ch,95%)}
 }
 @media(max-width:740px){
- .hero section{padding:32px 0 82px}
+ .hero section{padding:32px 0 35px}
  .intro p{max-width:100%}
  .intro .buttons{margin-top:21px}
- .silk{width:116%;height:99px;bottom:-13px}
+ .silk{width:39%;height:108px;top:89px;right:-4%;transform:translateY(-50%) rotate(-17deg);mask-image:linear-gradient(90deg,transparent 20%,#000 53%);opacity:.8}
 }
 @media(prefers-reduced-motion:reduce){.hero .ink path{stroke-dashoffset:0}}
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
@@ -590,7 +590,7 @@ const strands = Array.from({length:48}, () =>
 function drawSilk(progress) {
   const p = Math.min(1, progress * 1.48);
   function curve(t) {
-    return `M-10 490 C${155+110*t} ${480-400*t-220*p} ${210-95*t} ${-55+640*t+160*p} 350 ${235+90*t-95*p} S${510+160*t} ${445-565*t+260*p} 650 ${-50+345*t+200*p}`;
+    return `M-10 350 C${155+110*t} ${480-400*t-220*p} ${210-95*t} ${-55+640*t+160*p} 350 ${235+90*t-95*p} S${510+160*t} ${445-565*t+260*p} 630 ${95+85*t+200*p}`;
   }
   strands.forEach((path,i)=>path.setAttribute('d',curve(i/(strands.length-1))));
   pen.setAttribute('d',curve(.48));
