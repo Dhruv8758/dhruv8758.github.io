@@ -468,74 +468,34 @@ html:has(#project-view[open]){overflow:hidden}
   }
   .night .light-trail{background:radial-gradient(ellipse at 50% 100%,#8650ff70,transparent 68%)}
 }
-/* A fan of project prints on wide screens and a filmstrip on phones. */
-.hero{--spread:0;--slide:0px}
+
 .hero .ink path,.hero .spark{animation:none}
-.hero .ink path{stroke-dashoffset:calc(var(--spread)*.82)}
-.prints{position:absolute;width:41%;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
-.reel{display:grid;place-items:center}
-.print{grid-area:1/1;width:46%;padding:9px 9px 14px;border-radius:16px;background:#fff;color:#171731;border:1px solid #fff;box-shadow:0 16px 30px #201a5626,0 2px 5px #1d175410;transform-origin:center 80%}
-.print b,.print span{display:block;margin:10px 5px 0;font-size:clamp(14px,1.3vw,18px);letter-spacing:-.035em;white-space:nowrap}
-.print span{font:500 11px/1.2 monospace;letter-spacing:0;margin-top:4px;color:#554f70}
-.print .artwork{border-radius:10px;display:grid;place-items:center;aspect-ratio:1.1;position:relative;overflow:hidden;isolation:isolate}
-.artwork:after{content:'';position:absolute;inset:-12%;background:repeating-radial-gradient(ellipse at 0 100%,transparent 0 8px,#fff7 9px 10px);z-index:-1}
-.print svg{width:43%;height:auto;box-sizing:border-box;padding:9%;background:#fffffff0;border-radius:26%;box-shadow:0 8px 18px #33276c25}
-.print:first-child{transform:translate(calc(-42% - var(--spread)*23%),calc(-8% - var(--spread)*22%)) rotate(calc(-13deg - var(--spread)*8deg))}
-.print:nth-child(2){transform:translate(calc(42% + var(--spread)*23%),calc(-6% + var(--spread)*22%)) rotate(calc(13deg + var(--spread)*8deg))}
-.print:nth-child(3){transform:translateY(calc(16% - var(--spread)*16%)) rotate(calc(-3deg + var(--spread)*6deg))}
-.print:nth-child(n+4){display:none}
-.night .print{background:#262440;border-color:#514c75;color:#fff;box-shadow:0 16px 32px #09061e55}
-.night .print span{color:#ccc4ed}
-.print svg{color:#242048}
+.hero .ink path{stroke-dasharray:1;stroke-dashoffset:calc(.31 - var(--draw,1)*.31)}
+.silk{position:absolute;right:0;bottom:0;width:52%;height:100%;pointer-events:none;overflow:visible}
+.night .silk{filter:brightness(1.45)}
 @media(min-width:741px){
  .hero .intro{max-width:56%}
  .intro p{max-width:min(45ch,95%)}
 }
-@media(min-width:741px) and (max-width:940px){
- .print{padding:6px 6px 10px}
- .print b{font-size:12px}
- .print span{font-size:10px}
-}
 @media(max-width:740px){
- .hero section{padding:32px 0 18px}
+ .hero section{padding:32px 0 82px}
  .intro p{max-width:100%}
  .intro .buttons{margin-top:21px}
- .prints{position:relative;width:100vw;margin:12px 0 0 -5.5vw;top:auto;transform:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
- .reel{display:flex;width:max-content;gap:10px;padding:12px 0 14px;transform:translate3d(calc(5.5vw - var(--slide)),0,0)}
- .reel .print:nth-child(n){transform:none;display:grid;grid-template-columns:36px auto;column-gap:9px;align-items:center;width:auto;padding:8px 13px 8px 8px;border-radius:13px;box-shadow:0 5px 13px #26235512}
- .print .artwork{grid-row:1/3;aspect-ratio:1}
- .print svg{width:72%;background:none;box-shadow:none}
- .print b,.print span{margin:0;font-size:13px}
- .print span{font-size:10px}
+ .silk{width:116%;height:99px;bottom:-13px}
 }
-@media(min-width:741px){
- .reel .print{width:40%}
- .print:nth-child(-n+2){display:flex;flex-direction:column}
- .print:nth-child(-n+2) .artwork{order:1;margin-top:10px}
- .print:nth-child(-n+2) b{margin-top:3px}
- .print:first-child{transform:translate(calc(-56% - var(--spread)*18%),calc(-16% + var(--spread)*32%)) rotate(calc(-12deg - var(--spread)*9deg))}
- .print:nth-child(2){transform:translate(calc(56% + var(--spread)*18%),calc(-16% + var(--spread)*32%)) rotate(calc(12deg + var(--spread)*9deg))}
- .print:nth-child(3){transform:translateY(calc(24% - var(--spread)*15%)) rotate(calc(-3deg + var(--spread)*6deg))}
- .print:first-child svg{translate:-30% 0}
- .print:nth-child(2) svg{translate:30% 0}
- .print:nth-child(2) b,.print:nth-child(2) span{text-align:right}
-}
-@media(prefers-reduced-motion:reduce){.hero{--spread:0!important;--slide:0px!important}}
+@media(prefers-reduced-motion:reduce){.hero .ink path{stroke-dashoffset:0}}
 </style><noscript><style>#theme,#projects #finder,#filters{display:none!important}</style></noscript></head>
 <body id="top"><header><nav><a class="logo" href="#top" aria-label="Dhruv Bhuva home">DB</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Use dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button></nav></header>
-<main><div class="hero"><div class="light-trail" aria-hidden="true"></div><section>
+<main><div class="hero"><svg class="silk" aria-hidden="true" viewBox="0 0 600 480" preserveAspectRatio="none" fill="none">
+<defs><linearGradient id="thread" x1="0" x2="1"><stop stop-color="#7044fc" stop-opacity="0"/><stop offset=".32" stop-color="#633df4"/><stop offset=".62" stop-color="#a04bf6"/><stop offset=".84" stop-color="#f473a9"/><stop offset="1" stop-color="#ff925c"/></linearGradient></defs>
+<g stroke="url(#thread)" stroke-width="1.25" opacity=".68"></g>
+<path class="pen" stroke="url(#thread)" stroke-width="4" pathLength="1" stroke-dasharray="1"/>
+</svg><div class="light-trail" aria-hidden="true"></div><section>
 <div class="intro"><small><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Ahmedabad, India</small>
 <h1>Dhruv <span class="signature">Bhuva<svg aria-hidden="true" viewBox="0 0 240 28" class="ink"><defs><linearGradient id="brush"><stop stop-color="#5838ea"/><stop offset=".58" stop-color="#a553ef"/><stop offset="1" stop-color="#fa8265"/></linearGradient></defs><path pathLength="1" d="M5 21Q94 -3 226 9Q135 11 68 24" fill="none" stroke="url(#brush)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="spark" aria-hidden="true" viewBox="0 0 48 48"><path fill="#8750e3" d="M18 9Q19 26 35 27Q19 28 18 45Q17 28 1 27Q17 26 18 9"/><path fill="#fc895f" d="M38 0Q39 10 48 11Q39 12 38 22Q37 12 28 11Q37 10 38 0"/></svg></span></h1><strong><span>Python</span> <span>&amp; Odoo</span> <span>Developer</span></strong>
 <p>I build Odoo apps and AI assistants that connect sales, inventory and delivery.</p>
 <div class="buttons"><a class="btn" href="#projects">View projects<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="btn" href="assets/resume/Dhruv_Bhuva_Resume.pdf?v=650445f" download="Dhruv_CV.pdf">Download CV<svg class="" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
-<div class="prints" aria-hidden="true"><div class="reel"><div class="print"><div class="artwork mint"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM3 7V4h7l2 2h8v3"/></svg></div><b>Drive Sync</b><span>OAuth · API</span></div>
-<div class="print"><div class="artwork peach"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div><b>Fabric ERP</b><span>OWL · SQL</span></div>
-<div class="print"><div class="artwork iris"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg></div><b>CRM Copilot</b><span>Odoo · AI</span></div>
-<div class="print"><div class="artwork sky"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM7 9l3 3-3 3m6 0h4"/></svg></div><b>Terminal AI</b><span>Playwright</span></div>
-<div class="print"><div class="artwork mint"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3zM3 7V4h7l2 2h8v3"/></svg></div><b>Drive Sync</b><span>OAuth · API</span></div>
-<div class="print"><div class="artwork peach"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div><b>Fabric ERP</b><span>OWL · SQL</span></div>
-<div class="print"><div class="artwork iris"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg></div><b>CRM Copilot</b><span>Odoo · AI</span></div>
-</div></div></section></div>
+</section></div>
 <section id="projects"><small>Portfolio</small><h2>My projects</h2>
 <div id="finder"><label><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="Search projects by name or skill" placeholder="Search projects or skills"></label><output aria-live="polite"></output></div>
 <div id="filters" role="group" aria-label="Filter projects"><button value="All" aria-pressed="true">All 16</button><button value="ERP" aria-pressed="false">ERP</button><button value="AI" aria-pressed="false">AI</button><button value="Integrations" aria-pressed="false">Integrations</button><button value="Automation" aria-pressed="false">Automation</button><button value="Web" aria-pressed="false">Web</button></div>
@@ -622,6 +582,22 @@ const timeline = document.querySelector('.timeline');
 let frame = 0;
 const hero = document.querySelector('.hero');
 let lastPhase = -1;
+// Interpolate the folds from absolute scroll position so reverse scrolling retraces them.
+const weave = document.querySelector('.silk g');
+const pen = document.querySelector('.pen');
+const strands = Array.from({length:48}, () =>
+  weave.appendChild(document.createElementNS(weave.namespaceURI,'path')));
+function drawSilk(progress) {
+  const p = Math.min(1, progress * 1.48);
+  function curve(t) {
+    return `M-10 490 C${155+110*t} ${480-400*t-220*p} ${210-95*t} ${-55+640*t+160*p} 350 ${235+90*t-95*p} S${510+160*t} ${445-565*t+260*p} 650 ${-50+345*t+200*p}`;
+  }
+  strands.forEach((path,i)=>path.setAttribute('d',curve(i/(strands.length-1))));
+  pen.setAttribute('d',curve(.48));
+  pen.style.strokeDashoffset = .66*(1-p);
+  hero.style.setProperty('--draw',Math.min(1,progress*4));
+}
+drawSilk(0);
 function paintScroll() {
   frame = 0;
   const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -632,9 +608,7 @@ function paintScroll() {
   if (phase !== lastPhase) {
     lastPhase = phase;
     hero.style.setProperty('--phase',phase);
-    hero.style.setProperty('--spread',Math.min(1,phase*1.85));
-    hero.style.setProperty('--slide',Math.min(y,height)*1.14+'px');
-
+    drawSilk(phase);
     hero.style.setProperty('--travel',Math.min(y,height)+'px');
     hero.style.setProperty('--light',Math.sin(Math.PI*phase));
   }
@@ -648,7 +622,7 @@ function schedulePaint() {
 }
 addEventListener('scroll', schedulePaint, {passive:true});
 addEventListener('resize', schedulePaint);
-motion.addEventListener('change', schedulePaint);
+motion.addEventListener('change', () => {lastPhase = -1; drawSilk(0); schedulePaint();});
 if ('ResizeObserver' in window) new ResizeObserver(schedulePaint).observe(document.body);
 schedulePaint();
 
