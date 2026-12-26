@@ -104,7 +104,7 @@ footer a{font-size:15px;overflow-wrap:anywhere}
 .stop h3{margin:5px 0 0}
 .stop b{margin-top:6px}
 @media(prefers-reduced-motion:no-preference){
-.timeline:after{transform:scaleY(var(--fill,1))}
+.timeline .stop:before{background:#8059ee;box-shadow:0 0 0 4px #9568ff29}
 @media(min-height:660px){
 .grid article:has(:focus-visible){z-index:2}
 }
@@ -503,9 +503,7 @@ html:has(#project-view[open]){overflow:hidden}
    animation:shineTitle 1.05s ease-out;
   }
  }
- #about h2.arrive,footer h2.arrive{animation-duration:1.85s;animation-delay:.18s;animation-timing-function:linear}
- .stop:before{transition:background .35s,box-shadow .45s}
- .stop.arrive:before{background:#8059ee;box-shadow:0 0 0 5px #9568ff29}
+ footer h2.arrive{animation-duration:1.85s;animation-delay:.18s;animation-timing-function:linear}
  @keyframes iconArrival{from{scale:.72;rotate:-14deg}65%{scale:1.08;rotate:4deg}to{scale:1;rotate:0deg}}
  article.arrive .symbol svg{animation:iconArrival .63s ease-out both}
  .links a svg,.skill-jump button{transition:translate .22s ease}
@@ -807,7 +805,6 @@ bar.className = 'progress';
 bar.setAttribute('aria-hidden', 'true');
 document.body.append(bar);
 
-const timeline = document.querySelector('.timeline');
 let frame = 0;
 const hero = document.querySelector('.hero');
 let lastPhase = -1;
@@ -834,7 +831,6 @@ function paintScroll() {
   const y = Math.max(0, scrollY);
   const height = hero.offsetHeight;
   const phase = Math.min(1, y / Math.max(1,height));
-  const track = timeline.getBoundingClientRect();
   updateLower?.();
   if (phase !== lastPhase) {
     lastPhase = phase;
@@ -843,8 +839,6 @@ function paintScroll() {
     hero.style.setProperty('--travel',Math.min(y,height)+'px');
     hero.style.setProperty('--light',Math.sin(Math.PI*phase));
   }
-  const fill = Math.min(1, Math.max(0, (innerHeight * .82 - track.top) / track.height));
-  timeline.style.setProperty('--fill', fill);
   sunset.style.setProperty('--warm', Math.min(.38, .38*y/range));
   bar.style.transform = 'scaleX(' + Math.min(1, scrollY / range) + ')';
 }
@@ -872,7 +866,7 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
       if (el.matches('h2')) continue;
       if (!motion.matches || entry.boundingClientRect.top < 0 || el.matches(':focus-within')) continue;
       const row = el.matches('details');
-      const compact = el.matches('.stop,.panel>p,.panel>b,.links a,.mail');
+      const compact = el.matches('.links a,.mail');
       const animation = el.animate([
         {opacity:0.35, transform:el.matches('article') && innerWidth >= 741 ? 'none' : row ? 'translateX(-12px)' : compact ? 'translateY(10px)' : 'translateY(18px)'},
         {opacity:1, transform:'none'}
@@ -888,7 +882,7 @@ if (motion.matches && 'IntersectionObserver' in window && Element.prototype.anim
 
   // Wait for reading space below each item. Near the page end the footer
   // cannot travel that far, so reveal it when the last links are in view.
-  const lower = [...document.querySelectorAll('#about h2,.stop,.job,.group,.skill-jump,footer h2,footer .mail,footer .links a')];
+  const lower = [...document.querySelectorAll('footer h2,footer .mail,footer .links a')];
   const links = document.querySelector('footer .links');
   function revealLower() {
     const footerReady = links.getBoundingClientRect().bottom <= innerHeight - 8;
